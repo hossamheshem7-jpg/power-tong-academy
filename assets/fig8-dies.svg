@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="أنواع الديات وأثرها على سطح الأنبوب: خشن، ناعم، براس، وأملس">
+  <rect width="760" height="340" fill="#f8fafc" rx="10"/>
+  <text x="380" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0b4f4a">اختيار الدية = اختيار «شكل العلامة» على الأنبوب</text>
+
+  <!-- ===== خشن ===== -->
+  <g>
+    <rect x="580" y="42" width="168" height="248" rx="12" fill="#ffffff" stroke="#d9e2ec"/>
+    <text x="664" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4a">فولاذ خشن</text>
+    <!-- أنبوب -->
+    <path d="M596,150 Q664,96 732,150" fill="none" stroke="#94a3b8" stroke-width="18"/>
+    <!-- دية -->
+    <rect x="596" y="170" width="136" height="46" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <g fill="#475569">
+      <path d="M600,170 l22,0 l-11,26 z"/><path d="M622,170 l22,0 l-11,26 z"/>
+      <path d="M644,170 l22,0 l-11,26 z"/><path d="M666,170 l22,0 l-11,26 z"/>
+      <path d="M688,170 l22,0 l-11,26 z"/><path d="M710,170 l22,0 l-11,26 z"/>
+    </g>
+    <!-- علامات -->
+    <g stroke="#dc2626" stroke-width="3" stroke-linecap="round">
+      <line x1="632" y1="140" x2="632" y2="126"/><line x1="664" y1="128" x2="664" y2="112"/>
+      <line x1="696" y1="140" x2="696" y2="126"/>
+    </g>
+    <text x="664" y="238" text-anchor="middle" font-size="11.5" fill="#991b1b">علامات عميقة</text>
+    <text x="664" y="262" text-anchor="middle" font-size="11.5" fill="#556377">كيسنج قياسي / جدار سميك</text>
+    <text x="664" y="280" text-anchor="middle" font-size="11" fill="#94a3b8">عض قوي</text>
+  </g>
+
+  <!-- ===== ناعم ===== -->
+  <g>
+    <rect x="400" y="42" width="168" height="248" rx="12" fill="#ffffff" stroke="#d9e2ec"/>
+    <text x="484" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4a">فولاذ ناعم</text>
+    <path d="M416,150 Q484,96 552,150" fill="none" stroke="#94a3b8" stroke-width="18"/>
+    <rect x="416" y="170" width="136" height="46" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <g fill="#475569">
+      <path d="M418,170 l14,0 l-7,18 z"/><path d="M432,170 l14,0 l-7,18 z"/>
+      <path d="M446,170 l14,0 l-7,18 z"/><path d="M460,170 l14,0 l-7,18 z"/>
+      <path d="M474,170 l14,0 l-7,18 z"/><path d="M488,170 l14,0 l-7,18 z"/>
+      <path d="M502,170 l14,0 l-7,18 z"/><path d="M516,170 l14,0 l-7,18 z"/>
+      <path d="M530,170 l14,0 l-7,18 z"/><path d="M544,170 l14,0 l-7,18 z"/>
+    </g>
+    <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+      <line x1="452" y1="141" x2="452" y2="132"/><line x1="484" y1="133" x2="484" y2="124"/>
+      <line x1="516" y1="141" x2="516" y2="132"/>
+    </g>
+    <text x="484" y="238" text-anchor="middle" font-size="11.5" fill="#92400e">علامات خفيفة</text>
+    <text x="484" y="262" text-anchor="middle" font-size="11.5" fill="#556377">تيوبنج / جدار رقيق</text>
+    <text x="484" y="280" text-anchor="middle" font-size="11" fill="#94a3b8">توازن</text>
+  </g>
+
+  <!-- ===== براس ===== -->
+  <g>
+    <rect x="220" y="42" width="168" height="248" rx="12" fill="#ffffff" stroke="#d9e2ec"/>
+    <text x="304" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4a">براس / نحاس</text>
+    <path d="M236,150 Q304,96 372,150" fill="none" stroke="#94a3b8" stroke-width="18"/>
+    <rect x="236" y="170" width="136" height="46" rx="4" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>
+    <g fill="#b45309">
+      <circle cx="252" cy="184" r="5"/><circle cx="270" cy="184" r="5"/><circle cx="288" cy="184" r="5"/>
+      <circle cx="306" cy="184" r="5"/><circle cx="324" cy="184" r="5"/><circle cx="342" cy="184" r="5"/>
+      <circle cx="360" cy="184" r="5"/>
+    </g>
+    <text x="304" y="238" text-anchor="middle" font-size="11.5" fill="#166534">بدون خدش تقريبًا</text>
+    <text x="304" y="262" text-anchor="middle" font-size="11.5" fill="#556377">Chrome / Cr13 / مطلي</text>
+    <text x="304" y="280" text-anchor="middle" font-size="11" fill="#94a3b8">حماية الطلاء</text>
+  </g>
+
+  <!-- ===== أملس ===== -->
+  <g>
+    <rect x="40" y="42" width="168" height="248" rx="12" fill="#ffffff" stroke="#d9e2ec"/>
+    <text x="124" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4a">أملس / بلاستيك</text>
+    <path d="M56,150 Q124,96 192,150" fill="none" stroke="#94a3b8" stroke-width="18"/>
+    <rect x="56" y="170" width="136" height="46" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <g stroke="#94a3b8" stroke-width="2">
+      <line x1="70" y1="182" x2="178" y2="182"/><line x1="70" y1="194" x2="178" y2="194"/>
+    </g>
+    <text x="124" y="238" text-anchor="middle" font-size="11.5" fill="#556377">علامات معدومة</text>
+    <text x="124" y="262" text-anchor="middle" font-size="11.5" fill="#556377">أنابيب حساسة</text>
+    <text x="124" y="280" text-anchor="middle" font-size="11" fill="#b45309">عض أضعف — ضبط أدق</text>
+  </g>
+
+  <text x="380" y="318" text-anchor="middle" font-size="11.5" fill="#556377">المقاس لازم يطابق قطر الأنبوب (OD) بالظبط — دية أكبر = تلامس نقطي = انبعاج</text>
+</svg>

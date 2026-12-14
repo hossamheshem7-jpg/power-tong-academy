@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كورس مكثّف — كلابات القدرة (Power Tong) للكيسنج والتيوبنج</title>
+<meta name="description" content="كورس عربي مكثّف عن كلابات القدرة الهيدروليكية للكيسنج والتيوبنج: الأنواع، المكونات برسومات توضيحية، التشغيل، العزم، الأعطال وطرق حلها، الصيانة والسلامة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 34a12 12 0 1 0 12-12' fill='none' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#1e293b; --muted:#556377; --line:#d9e2ec;
+    --bg:#eef2f7; --card:#ffffff;
+    --teal:#0f766e; --teal-d:#0b4f4a; --teal-l:#e6f4f2;
+    --amber:#d97706; --amber-l:#fef3c7; --red:#b91c1c; --red-l:#fee2e2;
+    --blue:#1d4ed8; --blue-l:#e0e7ff;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 90% -10%, #dff1ee 0%, transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, #e7ecf7 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",Arial,sans-serif;
+    line-height:1.85; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px}
+  a{color:var(--teal)}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px; padding-inline-start:22px}
+  li{margin-bottom:6px}
+  strong{color:var(--ink2)}
+  small{color:var(--muted)}
+
+  /* ===== toolbar (screen only) ===== */
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding:10px 20px; background:rgba(255,255,255,.88);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .toolbar .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:15px;letter-spacing:.5px}
+  .toolbar .sp{flex:1}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;
+    padding:9px 16px;border-radius:10px;font-weight:700;font-size:14.5px;border:1px solid transparent;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-d)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* ===== cover ===== */
+  .cover{
+    position:relative; overflow:hidden; color:#fff; border-radius:0 0 26px 26px;
+    background:
+      radial-gradient(700px 380px at 88% 8%, rgba(245,158,11,.20), transparent 62%),
+      radial-gradient(560px 320px at 8% 92%, rgba(15,118,110,.55), transparent 60%),
+      linear-gradient(145deg,#0b2b36 0%,#0d3f43 48%,#0f5c55 100%);
+    padding:56px 0 34px; margin-bottom:38px;
+  }
+  .cover::after{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:44px 44px; mask-image:linear-gradient(180deg,#000,transparent 85%);
+    pointer-events:none;
+  }
+  .cover .wrap{position:relative; z-index:2}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22);
+    padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:.3px
+  }
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+  .cover h1{font-size:clamp(30px,5vw,50px);line-height:1.25;margin:16px 0 10px;letter-spacing:-.5px}
+  .cover h1 em{font-style:normal;color:#fbbf24}
+  .cover .lead{color:#cfe4e1;font-size:clamp(15px,2.1vw,18.5px);max-width:64ch;margin:0 0 22px}
+  .cover-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .cover-meta span{
+    background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);
+    padding:7px 14px;border-radius:10px;font-size:13.5px;color:#e2f1ef
+  }
+  .cover-meta b{color:#fbbf24}
+
+  /* ===== generic blocks ===== */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+
+  .module{padding:8px 0 30px}
+  .module + .module{border-top:1px dashed var(--line);margin-top:26px}
+  .mod-head{display:flex;align-items:flex-start;gap:14px;margin:22px 0 6px}
+  .mod-num{
+    flex:0 0 auto;width:50px;height:50px;border-radius:14px;
+    background:linear-gradient(160deg,var(--teal),#0b4f4a);color:#fff;
+    display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 8px 18px rgba(15,118,110,.25)
+  }
+  h2{font-size:clamp(23px,3.4vw,31px);line-height:1.35;margin:0;letter-spacing:-.3px}
+  h2 span{display:block;font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.4px;margin-top:2px}
+  h3{font-size:20px;margin:26px 0 8px;color:var(--teal-d)}
+  h4{font-size:16.5px;margin:18px 0 6px}
+  .sub{color:var(--muted)}
+
+  .note,.warn,.danger,.ok{
+    border-radius:12px;padding:13px 16px;margin:14px 0;font-size:15.5px;
+    border:1px solid;position:relative
+  }
+  .note{background:var(--teal-l);border-color:#bfe3df;border-inline-start:5px solid var(--teal)}
+  .warn{background:var(--amber-l);border-color:#fcd34d;border-inline-start:5px solid var(--amber)}
+  .danger{background:var(--red-l);border-color:#fca5a5;border-inline-start:5px solid var(--red)}
+  .ok{background:#ecfdf5;border-color:#a7f3d0;border-inline-start:5px solid #059669}
+  .note > b:first-child,.warn > b:first-child,.danger > b:first-child,.ok > b:first-child{display:block;margin-bottom:2px}
+
+  .tbl{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14.8px;background:#fff;border-radius:12px;overflow:hidden}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:start}
+  .tbl thead th{background:var(--teal);color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}
+  .tbl tbody tr:nth-child(even){background:#f8fafc}
+  .tbl td code{margin:0}
+  .tbl .sym{font-weight:700;color:var(--ink)}
+  .tbl .cause{color:#374151}
+  .tbl .fix{color:#065f46}
+  .tbl .chk{color:#7c2d12}
+
+  code{
+    background:#0f172a;color:#e2e8f0;padding:2px 7px;border-radius:6px;
+    font-family:Consolas,"Courier New",monospace;font-size:13.5px;direction:ltr;display:inline-block
+  }
+  .tag{
+    display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;
+    background:var(--blue-l);color:#1e3a8a;white-space:nowrap
+  }
+  .tag.amber{background:var(--amber-l);color:#92400e}
+  .tag.red{background:var(--red-l);color:#991b1b}
+  .tag.teal{background:var(--teal-l);color:#134e4a}
+
+  /* ===== figures / SVG ===== */
+  figure{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;box-shadow:var(--shadow)}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:13.8px;color:var(--muted);padding:8px 6px 4px;line-height:1.7}
+  figcaption b{color:var(--ink2)}
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;padding:10px 6px 6px;font-size:14px;list-style:none;margin:0}
+  .legend li{display:flex;gap:8px;align-items:flex-start;margin:0}
+  .legend .n{
+    flex:0 0 22px;height:22px;border-radius:50%;background:var(--amber);color:#1f2937;
+    display:grid;place-items:center;font-size:12.5px;font-weight:800;margin-top:2px
+  }
+  .legend .n.t{background:var(--teal);color:#fff}
+  .legend .n.r{background:var(--red);color:#fff}
+  .toc{margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+  .toc-title{margin:0 0 8px;font-weight:800;color:var(--teal-d);font-size:15px}
+  .toc ol{columns:2;column-gap:28px;margin:0;padding-inline-start:20px;font-size:15px}
+  @media(max-width:700px){.toc ol{columns:1}}
+  .toc a{text-decoration:none;color:var(--ink2)}
+  .toc a:hover{color:var(--teal);text-decoration:underline}
+  svg .bdg circle{fill:#f59e0b;stroke:#fff;stroke-width:3}
+  svg .bt text{fill:#1f2937;font:800 17px "Segoe UI",Tahoma,sans-serif;text-anchor:middle}
+
+  /* ===== fault cards ===== */
+  .fault{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin:12px 0}
+  .fault > summary{
+    cursor:pointer;list-style:none;padding:13px 16px;font-weight:800;font-size:16px;
+    display:flex;gap:10px;align-items:center;background:#f8fafc
+  }
+  .fault > summary::-webkit-details-marker{display:none}
+  .fault > summary::after{content:"+";margin-inline-start:auto;font-size:22px;color:var(--teal);font-weight:700}
+  .fault[open] > summary::after{content:"–"}
+  .fault .body{padding:6px 16px 14px}
+  .fault .idx{flex:0 0 30px;height:30px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px}
+  .fault dl{margin:0}
+  .fault dt{font-weight:800;color:var(--teal-d);margin-top:10px;font-size:14.5px}
+  .fault dd{margin:2px 0 0;font-size:15px;color:#323b4a}
+
+  /* ===== checklists ===== */
+  .checks{list-style:none;padding:0;margin:8px 0}
+  .checks li{position:relative;padding-inline-start:32px;margin-bottom:8px}
+  .checks li::before{
+    content:"";position:absolute;inset-inline-start:0;top:5px;width:19px;height:19px;border-radius:6px;
+    border:2px solid var(--teal);background:#fff
+  }
+  .quote{
+    border-inline-start:5px solid var(--amber);background:#fffbeb;padding:12px 16px;border-radius:10px;
+    font-weight:700;color:#78350f;margin:16px 0
+  }
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .kpi b{display:block;font-size:22px;color:var(--teal-d);line-height:1.2}
+  .kpi span{font-size:13px;color:var(--muted)}
+
+  footer.doc{margin:40px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+  /* ===== print ===== */
+  @page{size:A4;margin:12mm 12mm}
+  @media print{
+    body{background:#fff;font-size:10.3pt;line-height:1.55}
+    .toolbar,.no-print{display:none!important}
+    .cover{border-radius:0;margin:0 0 8mm;padding:0 4mm;min-height:262mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
+    .cover h1{font-size:38pt;line-height:1.22}
+    .cover .lead{max-width:46em;font-size:12.5pt}
+    .kicker{font-size:10pt}
+    .cover-meta span{font-size:10pt;padding:6px 12px}
+    .wrap{max-width:none;padding:0}
+    .module{break-before:auto;border:0;margin:0;padding:0}
+    .module + .module{border-top:0;margin-top:9mm}
+    .module:first-of-type{margin-top:0}
+    .mod-head{break-inside:avoid;break-after:avoid;margin:0 0 2px}
+    figure.narrow svg{max-width:92%;margin-inline:auto}
+    h2{font-size:18pt;margin:0}
+    h3{font-size:13.2pt;margin:13px 0 4px}
+    h4{font-size:11.4pt;margin:10px 0 3px}
+    p{margin-bottom:7px}
+    .mod-head{margin:0 0 2px}
+    .mod-num{width:38px;height:38px;border-radius:10px;font-size:17px}
+    h2,h3,h4{break-after:avoid}
+    figure{margin:9px 0;padding:8px 8px 4px}
+    figcaption{font-size:8.8pt;padding:5px 4px 2px}
+    .tbl{font-size:8.5pt;margin:8px 0 10px}
+    .tbl th,.tbl td{padding:4px 6px}
+    .tbl thead th{font-size:8.5pt}
+    .legend{font-size:8.6pt;gap:3px 14px;padding:6px 4px 2px}
+    .legend .n{width:18px;height:18px;font-size:10.5px}
+    .note,.warn,.danger,.ok{padding:9px 12px;margin:9px 0;font-size:9.6pt}
+    .card{padding:12px 14px}
+    .grid{gap:10px}
+    .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .quote{padding:9px 12px;margin:10px 0;font-size:10pt}
+    .checks li{margin-bottom:4px}
+    li{margin-bottom:3px}
+    ul,ol{margin-bottom:8px}
+    footer.doc{margin-top:14px;padding:10px 0 0}
+    figure,.fault,.note,.warn,.danger,.ok,.kpi,.quote{break-inside:avoid}
+    .tbl tr{break-inside:avoid}
+    .tbl thead{display:table-header-group}
+    .fault:not([open]) .body{display:block}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <div class="brand"><span class="brand-mark">PT</span> النسخة الكاملة — للطباعة</div>
+  <div class="sp"></div>
+  <a class="btn btn-ghost" href="index.html">← الموقع</a>
+  <a class="btn btn-ghost" href="power-tong-course.pdf" download>⤓ PDF</a>
+  <button class="btn btn-primary" onclick="window.print()">🖨 طباعة / حفظ PDF</button>
+</div>
+
+<!-- ==================== COVER ==================== -->
+<header class="cover">
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span> دورة تدريبية ميدانية — نسخة 1.0</span>
+    <h1>كلابات القدرة<br><em>Power Tongs</em> للكيسنج والتيوبنج</h1>
+    <p class="lead">
+      كورس مكثّف يشرح الكلابة الهيدروليكية من الصفر: يعني إيه، مكوّناتها، إزاي بتعض الأنبوب،
+      إزاي تُشغّلها بالعزم الصحيح، وأهم الأعطال اللي هتقابلها وطريقة تشخيصها وحلّها خطوة بخطوة.
+    </p>
+    <div class="cover-meta">
+      <span><b>9</b> وحدات قصيرة</span>
+      <span><b>5</b> رسومات توضيحية</span>
+      <span><b>24</b> عُطلاً شائعًا</span>
+      <span><b>~60</b> دقيقة قراءة</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="m1">
+
+<!-- ==================== HOW TO USE ==================== -->
+<section class="module" style="break-before:auto">
+  <div class="mod-head">
+    <div class="mod-num">0</div>
+    <h2>قبل ما تبدأ <span>How to use this course</span></h2>
+  </div>
+
+  <p>الكورس مبني على ترتيب منطقي: تعرف <b>الأداة</b> → تفهم <b>ميكانيكا العض</b> → تفهم <b>الهيدروليك والعزم</b> → تتعلّم <b>التشغيل</b> → بعدها <b>الأعطال</b> تبقى سهلة لأنك عارف كل جزء بيعمل إيه.</p>
+
+  <nav class="toc" aria-label="محتويات الكورس">
+    <p class="toc-title">محتويات الكورس</p>
+    <ol>
+      <li><a href="#m1b">الأساسيات والأنواع</a></li>
+      <li><a href="#m2">تشريح الكلابة (بالرسم)</a></li>
+      <li><a href="#m3">إزاي بتعض الأنبوب؟</a></li>
+      <li><a href="#m4">الهيدروليك والعزم</a></li>
+      <li><a href="#m5">التشغيل خطوة بخطوة</a></li>
+      <li><a href="#m6">العزم والـ Torque-Turn</a></li>
+      <li><a href="#m7">الأعطال وطرق حلها</a></li>
+      <li><a href="#m8">الصيانة الوقائية</a></li>
+      <li><a href="#m9">السلامة</a></li>
+      <li><a href="#glossary">مسرد المصطلحات</a></li>
+      <li><a href="#card">بطاقة الحائط</a></li>
+      <li><a href="#refs">المراجع</a></li>
+    </ol>
+  </nav>
+
+  <div class="grid g3">
+    <div class="card">
+      <h4>🎯 لمين الكورس؟</h4>
+      <ul class="checks">
+        <li>مشغّل جديد على كلابة الكيسنج/التيوبنج.</li>
+        <li>فني صيانة هيدروليك عايز يفهم المنظومة.</li>
+        <li>مهندس حفر/أنابيب يراجع الأساسيات.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🧭 إزاي تدرس؟</h4>
+      <ul class="checks">
+        <li>اقرأ بالترتيب، متتخطّاش الوحدة 2 و3.</li>
+        <li>وقف عند كل رسم وحاول تسمّي الأجزاء لوحدك.</li>
+        <li>طبّق «قائمة الفحص» قبل أي شغل حقيقي.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⚠️ حدود الكورس</h4>
+      <ul class="checks">
+        <li>تعليمي — مش بديل عن كتالوج الشركة المصنّعة.</li>
+        <li>أي قيمة عزم نهائية تُؤخذ من مصنّع الوصلة.</li>
+        <li>التشغيل الفعلي بمسؤولية المشرف الميداني.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>قاعدة ذهبية في الكورس كله</b>
+    الكلابة مش «بتلف ماسورة» — الكلابة <b>بتتحكّم في عزم الوصلة</b>. أي عطل بيخلّي العزم غلط (زيادة أو نقص) هو عطل خطير حتى لو الماكينة شغالة تمام.
+  </div>
+</section>
+
+<!-- ==================== MODULE 1 ==================== -->
+<section class="module" id="m1b">
+  <div class="mod-head">
+    <div class="mod-num">1</div>
+    <h2>الأساسيات والأنواع <span>What a power tong is &amp; which type to use</span></h2>
+  </div>
+
+  <h3>1.1 يعني إيه «كلابة قدرة»؟</h3>
+  <p>
+    كلابة القدرة (Power Tong) هي أداة ميكانيكية/هيدروليكية بتُستخدم في لف وحل وصلات الأنابيب
+    (Casing / Tubing / Drill Pipe) بعزم مدروس بدل الكلابة اليدوية.
+    بتشتغل بفكّين (Jaws) بيعضّوا جسم الأنبوب، وبتدير الوصلة العلوية (Pin) جوه الوصلة السفلية (Box/Coupling)
+    لحد ما تلمس الكتف (Shoulder) وتوصل للعزم المطلوب.
+  </p>
+
+  <div class="note">
+    <b>الفرق الأساسي عن الكلابة اليدوية</b>
+    الكلابة اليدوية تعتمد على قوة المشغّل وإحساسه، والكلابة الهيدروليكية تعتمد على <b>ضغط الزيت + ترس تخفيض + عدّاد/حاسب عزم</b>.
+    النتيجة: عزم متكرر (Repeatable) وأمان أعلى ووقت أقل — بشرط إنها مضبوطة ومصانة.
+  </div>
+
+  <h3>1.2 ليه أصلًا بنستخدم كلابة قدرة؟</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>✅ المزايا</h4>
+      <ul class="checks">
+        <li>عزم دقيق ومتكرر → وصلة سليمة بدون تسريب.</li>
+        <li>سرعة ربط أعلى بمرات من اليدوي.</li>
+        <li>تقليل إجهاد المشغّل وإصابات اليد.</li>
+        <li>تسجيل العزم (Torque Turn) ودليل جودة للعميل.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⛔ الحدود والقيود</h4>
+      <ul class="checks">
+        <li>مش بتعمل Stab — التوجيه مسؤولية المشغّل/الدلو.</li>
+        <li>لازم كلابة تثبيت (Backup) لعمل رد فعل.</li>
+        <li>لو العض غلط → خدوش أو انبعاج للماسورة.</li>
+        <li>لو العزم غلط → تسريب أو فكّ الوصلة تحت الحمل.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>1.3 الأنواع — باختصار مفيد</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th>النوع</th><th>مصدر الطاقة</th><th>الاستخدام الغالب</th><th>ملاحظات مهمة</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>كلابة ميكانيكية</b><br><small>Mechanical Tong</small></td>
+        <td>محرك/كاتينة من الـ Drawworks أو محرك كهربي + صندوق تروس</td>
+        <td>حفر قديم، ورش، أعمال خفيفة</td>
+        <td>عزم محدود، ضبط العزم أصعب، تحتاج فرامل/كاتينة. نادرة في التشغيل الحديث.</td>
+      </tr>
+      <tr>
+        <td><b>كلابة هيدروليكية</b><br><small>Hydraulic Tong</small></td>
+        <td>وحدة قدرة هيدروليكية (HPU): مضخة + خزان + صمامات</td>
+        <td>الأكثر شيوعًا للكيسنج والتيوبنج</td>
+        <td>العزم يتحدد بالضغط + مدى التروس. عليها عدّاد ضغط و/أو حاسب عزم.</td>
+      </tr>
+      <tr>
+        <td><b>كلابة هوائية</b><br><small>Air Tong</small></td>
+        <td>هواء مضغوط</td>
+        <td>تيوبنج خفيف وأعمال صيانة</td>
+        <td>خفيفة ورخيصة، عزم منخفض، حساسة لرطوبة الهواء.</td>
+      </tr>
+      <tr>
+        <td><b>كلابة كيسنج</b><br><small>Casing Tong</small></td>
+        <td>هيدروليك</td>
+        <td>أقطار كبيرة <span class="frac">4½″ → 20″+</span></td>
+        <td>معلّقة بواير/موازن، عزم عالي، فكوك كبيرة، غالبًا مع Backup منفصل.</td>
+      </tr>
+      <tr>
+        <td><b>كلابة تيوبنج</b><br><small>Tubing Tong</small></td>
+        <td>هيدروليك</td>
+        <td><span class="frac">1.05″ → 4½″</span></td>
+        <td>أخف، أحيانًا Backup مدمج، ديات ناعمة لعدم خدش الـ Chrome.</td>
+      </tr>
+      <tr>
+        <td><b>أداة إنزال كيسنج</b><br><small>Casing Running Tool (CRT)</small></td>
+        <td>هيدروليك/ميكانيك</td>
+        <td>إنزال كيسنج طويل بسرعة وأمان</td>
+        <td>بتشيل الوزن + بتلف + بتسجّل العزم، بديل متكامل للمنظومة التقليدية.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>1.4 كيسنج ولا تيوبنج؟ — فروق عملية</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th>العامل</th><th>كلابة الكيسنج</th><th>كلابة التيوبنج</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>القطر</td><td>كبير (<span class="frac">4½″ – 20″+</span>)</td><td>صغير (<span class="frac">1.05″ – 4½″</span>)</td></tr>
+      <tr><td>العزم</td><td>عالي جدًا (آلاف الـ ft-lb)</td><td>متوسط إلى منخفض</td></tr>
+      <tr><td>التعليق</td><td>واير + موازن/هواء، ثقيلة</td><td>أخف، غالبًا على Hook مباشرة</td></tr>
+      <tr><td>الفكوك</td><td>ديات عريضة، ضغط عض عالي</td><td>ديات أضيق وناعمة</td></tr>
+      <tr><td>الخطر الأول</td><td><b>انبعاج/سحق</b> الماسورة الرقيقة</td><td><b>خدش الطلاء</b> (Chrome/Plastic)</td></tr>
+      <tr><td>رد الفعل</td><td>Backup منفصل + ذراع عزم</td><td>Backup مدمج أو منفصل صغير</td></tr>
+    </tbody>
+  </table>
+
+  <div class="danger">
+    <b>ممنوع شرعًا في الشغل</b>
+    تستخدم كلابة تيوبنج على كيسنج أو العكس «بس لأنها موجودة». اختلاف المقاس والقدرة والديات معناه عزم غلط + تلف أنبوب + خطر على الفريق.
+  </div>
+</section>
+
+<!-- ==================== MODULE 2 ==================== -->
+<section class="module" id="m2">
+  <div class="mod-head">
+    <div class="mod-num">2</div>
+    <h2>تشريح الكلابة <span>Components &amp; what each part does</span></h2>
+  </div>
+
+  <p>الرسم ده عرض جانبي مبسّط للمنظومة كاملة على أنبوب كيسنج. الأرقام مربوطة بجدول المكوّنات تحت الرسم — حاول تغطي الجدول وتسمّي كل رقم بنفسك.</p>
+
+  <figure>
+    <svg viewBox="0 0 920 720" role="img" aria-label="رسم جانبي مبسط لكلابة قدرة معلقة على أنبوب كيسنج مع كلابة تثبيت وذراع عزم">
+      <defs>
+        <pattern id="h1" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="2.2"/>
+        </pattern>
+        <linearGradient id="pipeG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8fa0b5"/><stop offset=".42" stop-color="#eef2f7"/><stop offset="1" stop-color="#7d8da3"/>
+        </linearGradient>
+        <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#137a71"/><stop offset="1" stop-color="#0a4744"/>
+        </linearGradient>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- الأرضية -->
+      <rect x="0" y="664" width="920" height="56" fill="url(#h1)"/>
+      <line x1="0" y1="664" x2="920" y2="664" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- طاولة الدوار + الفرشة -->
+      <rect x="318" y="606" width="304" height="30" rx="5" fill="#475569"/>
+      <rect x="330" y="611" width="280" height="7" rx="3" fill="#334155"/>
+      <polygon points="444,552 410,606 436,606 449,574" fill="#64748b"/>
+      <polygon points="480,552 514,606 488,606 475,574" fill="#64748b"/>
+
+      <!-- الأنبوب -->
+      <rect x="444" y="250" width="36" height="360" fill="url(#pipeG)" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="436" y="224" width="52" height="27" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+      <rect x="444" y="104" width="36" height="120" fill="url(#pipeG)" stroke="#64748b" stroke-width="1.5"/>
+      <polygon points="444,210 480,210 474,224 450,224" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+      <g stroke="#64748b" stroke-width="1">
+        <line x1="444" y1="214" x2="480" y2="214"/>
+        <line x1="445" y1="218" x2="479" y2="218"/>
+      </g>
+
+      <!-- الدلو -->
+      <rect x="396" y="50" width="132" height="38" rx="9" fill="#0f766e" stroke="#0b4f4a" stroke-width="2"/>
+      <line x1="420" y1="88" x2="434" y2="110" stroke="#0f766e" stroke-width="7"/>
+      <line x1="504" y1="88" x2="490" y2="110" stroke="#0f766e" stroke-width="7"/>
+      <line x1="462" y1="50" x2="462" y2="20" stroke="#0f766e" stroke-width="6"/>
+      <circle cx="462" cy="14" r="9" fill="none" stroke="#475569" stroke-width="3"/>
+
+      <!-- كلابة القدرة -->
+      <rect x="318" y="276" width="244" height="96" rx="16" fill="url(#bodyG)" stroke="#08302e" stroke-width="2"/>
+      <rect x="330" y="290" width="220" height="68" rx="10" fill="#0d5f59" stroke="#0a3f3b"/>
+      <rect x="424" y="300" width="18" height="46" rx="3" fill="#94a3b8" stroke="#475569"/>
+      <rect x="482" y="300" width="18" height="46" rx="3" fill="#94a3b8" stroke="#475569"/>
+      <!-- البوابة -->
+      <rect x="264" y="282" width="54" height="84" rx="10" fill="#12806f" stroke="#0a4f45" stroke-width="2"/>
+      <circle cx="318" cy="294" r="5.5" fill="#e2e8f0"/>
+      <circle cx="318" cy="354" r="5.5" fill="#e2e8f0"/>
+      <rect x="273" y="316" width="14" height="16" rx="3" fill="#f59e0b"/>
+      <!-- صندوق التروس والمحرك -->
+      <rect x="562" y="282" width="60" height="84" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <rect x="622" y="292" width="62" height="64" rx="8" fill="#0e7490" stroke="#155e75" stroke-width="2"/>
+      <rect x="684" y="308" width="10" height="32" rx="2" fill="#155e75"/>
+      <!-- مقبض التحكم -->
+      <rect x="636" y="366" width="64" height="18" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+      <g stroke="#7c2d12" stroke-width="1.5">
+        <line x1="648" y1="370" x2="648" y2="380"/><line x1="658" y1="370" x2="658" y2="380"/>
+        <line x1="668" y1="370" x2="668" y2="380"/><line x1="678" y1="370" x2="678" y2="380"/>
+      </g>
+      <!-- الخراطيم -->
+      <path d="M700,384 C760,420 800,450 916,452" fill="none" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
+      <path d="M700,390 C770,432 820,472 916,486" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- ذراع العزم + خلية الحمل -->
+      <rect x="500" y="254" width="274" height="16" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+      <rect x="774" y="242" width="46" height="46" rx="7" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+      <circle cx="797" cy="265" r="5" fill="#b45309"/>
+      <line x1="797" y1="242" x2="797" y2="68" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+      <rect x="777" y="58" width="40" height="10" rx="2" fill="#94a3b8"/>
+
+      <!-- التعليق والموازنة -->
+      <line x1="536" y1="276" x2="812" y2="96" stroke="#475569" stroke-width="2"/>
+      <circle cx="826" cy="96" r="15" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+      <line x1="826" y1="111" x2="826" y2="148" stroke="#475569" stroke-width="2"/>
+      <rect x="806" y="148" width="40" height="64" rx="6" fill="#94a3b8" stroke="#64748b" stroke-width="1.5"/>
+      <g stroke="#64748b" stroke-width="1.5">
+        <line x1="812" y1="156" x2="840" y2="172"/><line x1="812" y1="172" x2="840" y2="188"/>
+        <line x1="812" y1="188" x2="840" y2="204"/>
+      </g>
+
+      <!-- كلابة التثبيت -->
+      <rect x="352" y="392" width="196" height="72" rx="14" fill="#0b4f4a" stroke="#08302e" stroke-width="2"/>
+      <rect x="430" y="402" width="64" height="52" rx="6" fill="#334155"/>
+      <rect x="548" y="420" width="58" height="12" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+
+      <!-- عنوان فرعي -->
+      <text x="792" y="520" font-size="13.5" font-weight="700" fill="#b91c1c">إلى وحدة القدرة (HPU)</text>
+      <text x="196" y="470" font-size="13.5" font-weight="700" fill="#475569">رد فعل (Torque Reaction)</text>
+      <line x1="300" y1="476" x2="360" y2="452" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+      <!-- سهم الدوران -->
+      <path d="M 500,532 A 38,38 0 0 1 424,532" fill="none" stroke="#f59e0b" stroke-width="5" marker-end="url(#ar)"/>
+
+      <!-- أرقام -->
+      <g class="bdg">
+        <circle cx="520" cy="16" r="16"/><circle cx="368" cy="70" r="16"/><circle cx="238" cy="300" r="16"/>
+        <circle cx="392" cy="258" r="16"/><circle cx="652" cy="272" r="16"/><circle cx="714" cy="376" r="16"/>
+        <circle cx="372" cy="430" r="16"/><circle cx="846" cy="266" r="16"/><circle cx="516" cy="566" r="16"/>
+        <circle cx="612" cy="624" r="16"/><circle cx="706" cy="240" r="16"/><circle cx="862" cy="196" r="16"/>
+      </g>
+      <g class="bt">
+        <text x="520" y="22">1</text><text x="368" y="76">2</text><text x="238" y="306">3</text>
+        <text x="392" y="264">4</text><text x="652" y="278">5</text><text x="714" y="382">6</text>
+        <text x="372" y="436">7</text><text x="846" y="272">8</text><text x="516" y="572">9</text>
+        <text x="612" y="630">10</text><text x="706" y="246">11</text><text x="862" y="202">12</text>
+      </g>
+    </svg>
+    <figcaption><b>رسم 1 —</b> عرض جانبي مبسّط: كلابة القدرة فوق، كلابة التثبيت تحت، ورد الفعل بيتأخد عن طريق ذراع العزم وخلية الحمل.</figcaption>
+    <ul class="legend">
+      <li><span class="n">1</span><span>الخطاف/التعليق العلوي (Hook)</span></li>
+      <li><span class="n">2</span><span>الدلو (Elevator) — شايل الأنبوب الجديد</span></li>
+      <li><span class="n">3</span><span>البوابة (Door/Gate) — تُفتح لتدخل الأنبوب</span></li>
+      <li><span class="n">4</span><span>جسم الكلابة + الترس الحلقي</span></li>
+      <li><span class="n">5</span><span>المحرك الهيدروليكي</span></li>
+      <li><span class="n">6</span><span>مقبض التحكم (Dead-man)</span></li>
+      <li><span class="n">7</span><span>كلابة التثبيت (Backup Tong)</span></li>
+      <li><span class="n">8</span><span>خلية الحمل (Load Cell)</span></li>
+      <li><span class="n">9</span><span>أنبوب الكيسنج / التيوبنج</span></li>
+      <li><span class="n">10</span><span>طاولة الدوار / الفرشة (Slips)</span></li>
+      <li><span class="n">11</span><span>ذراع العزم (Torque Arm)</span></li>
+      <li><span class="n">12</span><span>موازن التعليق (Counterbalance)</span></li>
+    </ul>
+  </figure>
+
+  <h3>2.1 المكوّنات ووظيفة كل واحد</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th>المكوّن</th><th>وظيفته</th><th>لو بوظ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>الترس الحلقي + البنيون</b><br><small>Ring Gear / Pinion</small></td><td>ينقل دوران المحرك للفكوك حول الأنبوب</td><td>صوت طقطقة، دوران متقطع، تآكل أسنان</td></tr>
+      <tr><td><b>الفكوك والكامات</b><br><small>Jaws &amp; Cams</small></td><td>تعض الأنبوب؛ الكامة تحوّل العزم لقوة عض (Self-tightening)</td><td>انزلاق، خدوش، عدم قدرة على العزم الكامل</td></tr>
+      <tr><td><b>الديات</b><br><small>Dies / Inserts</small></td><td>سطح التلامس المسنّن — بيتغير حسب مادة الأنبوب</td><td>علامات عميقة، تلف الأنبوب، انزلاق</td></tr>
+      <tr><td><b>البوابة وقفل الأمان</b><br><small>Door &amp; Interlock</small></td><td>تحصر الأنبوب وتمنع فتح الكلابة أثناء الدوران</td><td>خطر بالغ — الكلابة ممكن تفتح والعزم شغال</td></tr>
+      <tr><td><b>المحرك الهيدروليكي</b><br><small>Hydraulic Motor</small></td><td>يحوّل ضغط الزيت لعزم دوران</td><td>فقد قدرة، سخونة، تسريب داخلي</td></tr>
+      <tr><td><b>صندوق التروس / مدى السرعات</b><br><small>Gear Box / Range</small></td><td>يضاعف العزم ويحدد السرعة (High / Low)</td><td>اختيار مدى غلط = عزم غلط أو بطء شديد</td></tr>
+      <tr><td><b>صمام الأمان</b><br><small>Relief Valve</small></td><td>يحدّ أقصى ضغط = أقصى عزم — خط الحماية الأول</td><td>ضبط عالي = عزم زائد وتلف؛ منخفض = عزم ناقص</td></tr>
+      <tr><td><b>ذراع العزم + خلية الحمل</b><br><small>Torque Arm + Load Cell</small></td><td>يقيس رد الفعل = العزم الحقيقي على الوصلة</td><td>قراءة غلط، ذراع مرتخي، كابل مقطوع</td></tr>
+      <tr><td><b>كلابة التثبيت</b><br><small>Backup Tong</small></td><td>تمسك الجزء السفلي وتمنع لفّه مع الكلابة</td><td>لف الأنبوب، فكّ الوصلة تحت الحمل، إصابات</td></tr>
+      <tr><td><b>وحدة القدرة</b><br><small>HPU</small></td><td>خزان + مضخة + فلتر + مبرد + صمامات</td><td>أصل معظم أعطال «ضعف القدرة»</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>ملاحظة على الرسم</b>
+    في الواقع ذراع العزم بيتثبت في نقطة ثابتة (Derrick Leg أو واير رد فعل)، وكلابة التثبيت ليها ذراع/سلسلة رد فعل مستقلة.
+    الرسم مبسّط عمدًا لإظهار مسار العزم: <b>محرك → تروس → فكوك → أنبوب → رد فعل على الذراع</b>.
+  </div>
+</section>
+
+<!-- ==================== MODULE 3 ==================== -->
+<section class="module" id="m3">
+  <div class="mod-head">
+    <div class="mod-num">3</div>
+    <h2>إزاي الكلابة بتعض الأنبوب؟ <span>Jaw, cam &amp; contact mechanics</span></h2>
+  </div>
+
+  <p>ده أهم جزء في الكورس. لو فهمت الرسم اللي تحت، هتفهم 70% من الأعطال بعد كده.</p>
+
+
+  <h3>3.1 سر «العض الذاتي» (Self-tightening)</h3>
+  <p>
+    الكلابة مش بتعض بقوة ثابتة من سلندر. الفك راكب على <b>سطح مائل (Cam)</b> جوه الترس الحلقي.
+    أول ما الترس يلف ويبدأ يقاوم الأنبوب، الفك بينزلق على الميل ويندفع ناحية الأنبوب —
+    يعني <b>كل ما العزم يزيد، قوة العض تزيد</b>. ده اللي بيخلي الكلابة تمسك بدون ما تحتاج ضغط هيدروليك عالي للعض.
+  </p>
+
+  <div class="grid g2">
+    <div class="note">
+      <b>النتيجة الحلوة</b>
+      عض قوي مع عزم عالي، وفك سهل أول ما الدوران يتوقف ويرجع.
+    </div>
+    <div class="danger">
+      <b>النتيجة الوحشة</b>
+      نفس الميكانيكا دي هي سبب <b>سحق الأنابيب الرقيقة</b> لو الديات غلط أو العزم زاد عن المسموح.
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 720 560" role="img" aria-label="مقطع أفقي يوضح الفكوك والكامات والديات وهي تعض الأنبوب داخل الترس الحلقي">
+      <defs>
+        <pattern id="h2" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="2"/>
+        </pattern>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/>
+        </marker>
+        <marker id="aro" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- الجسم والترس -->
+      <circle cx="360" cy="280" r="212" fill="#eef2f7" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="360" cy="280" r="196" fill="none" stroke="#94a3b8" stroke-width="16" stroke-dasharray="11 13"/>
+      <circle cx="360" cy="280" r="168" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+      <!-- سهم الدوران -->
+      <path d="M520.7,88.5 A250,250 0 0 1 594.9,365.5" fill="none" stroke="#f59e0b" stroke-width="5" marker-end="url(#aro)"/>
+      <text x="600" y="222" font-size="13.5" font-weight="700" fill="#b45309">الدوران</text>
+
+      <!-- الأنبوب -->
+      <circle cx="360" cy="280" r="76" fill="url(#h2)" stroke="#64748b" stroke-width="2"/>
+      <circle cx="360" cy="280" r="64" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="360" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">ماسورة</text>
+
+      <!-- 3 فكوك -->
+      <g id="jaws">
+        <g>
+          <!-- الفك -->
+          <path d="M325.5,194.7 L290.3,107.5 L419.9,131.6 L394.5,194.7 Z" fill="#0f766e" stroke="#08302f" stroke-width="2"/>
+          <!-- الكامة -->
+          <path d="M290.3,107.5 L419.9,131.6" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+          <!-- الدية -->
+          <path d="M331.5,209.5 L326.3,196.5 L393.7,196.5 L388.5,209.5 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+          <g stroke="#334155" stroke-width="1.6">
+            <line x1="338" y1="197.5" x2="340" y2="208.5"/>
+            <line x1="350" y1="197.5" x2="352" y2="208.5"/>
+            <line x1="362" y1="197.5" x2="364" y2="208.5"/>
+            <line x1="374" y1="197.5" x2="376" y2="208.5"/>
+            <line x1="386" y1="197.5" x2="388" y2="208.5"/>
+          </g>
+          <!-- قوة العض -->
+          <line x1="360" y1="150" x2="360" y2="192" stroke="#ef4444" stroke-width="5" marker-end="url(#arr)" opacity=".9"/>
+        </g>
+        <g transform="rotate(120 360 280)">
+          <path d="M325.5,194.7 L290.3,107.5 L419.9,131.6 L394.5,194.7 Z" fill="#0f766e" stroke="#08302f" stroke-width="2"/>
+          <path d="M290.3,107.5 L419.9,131.6" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+          <path d="M331.5,209.5 L326.3,196.5 L393.7,196.5 L388.5,209.5 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+          <g stroke="#334155" stroke-width="1.6">
+            <line x1="338" y1="197.5" x2="340" y2="208.5"/><line x1="350" y1="197.5" x2="352" y2="208.5"/>
+            <line x1="362" y1="197.5" x2="364" y2="208.5"/><line x1="374" y1="197.5" x2="376" y2="208.5"/>
+            <line x1="386" y1="197.5" x2="388" y2="208.5"/>
+          </g>
+          <line x1="360" y1="150" x2="360" y2="192" stroke="#ef4444" stroke-width="5" marker-end="url(#arr)" opacity=".9"/>
+        </g>
+        <g transform="rotate(240 360 280)">
+          <path d="M325.5,194.7 L290.3,107.5 L419.9,131.6 L394.5,194.7 Z" fill="#0f766e" stroke="#08302f" stroke-width="2"/>
+          <path d="M290.3,107.5 L419.9,131.6" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+          <path d="M331.5,209.5 L326.3,196.5 L393.7,196.5 L388.5,209.5 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+          <g stroke="#334155" stroke-width="1.6">
+            <line x1="338" y1="197.5" x2="340" y2="208.5"/><line x1="350" y1="197.5" x2="352" y2="208.5"/>
+            <line x1="362" y1="197.5" x2="364" y2="208.5"/><line x1="374" y1="197.5" x2="376" y2="208.5"/>
+            <line x1="386" y1="197.5" x2="388" y2="208.5"/>
+          </g>
+          <line x1="360" y1="150" x2="360" y2="192" stroke="#ef4444" stroke-width="5" marker-end="url(#arr)" opacity=".9"/>
+        </g>
+      </g>
+
+      <!-- التسميات -->
+      <text x="360" y="48" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">الترس الحلقي (Ring Gear)</text>
+      <text x="300" y="150" font-size="13" font-weight="700" fill="#0b4f4a">فك (Jaw)</text>
+      <text x="452" y="196" font-size="13" font-weight="700" fill="#b45309">كامة</text>
+      <text x="360" y="540" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">قوة العض تزيد تلقائيًا مع زيادة العزم</text>
+    </svg>
+    <figcaption><b>رسم 2 —</b> مقطع أفقي: 3 فكوك على كامات داخل الترس الحلقي. الشرائط الرمادية المسنّنة = <b>الديات</b>، السهم الأحمر = قوة العض، والسهم البرتقالي = اتجاه دوران الكلابة.</figcaption>
+  </figure>
+  <h3>3.2 إزاي تختار الدية (Dies)؟</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th>نوع الدية / مادتها</th><th>تُستخدم مع</th><th>ملاحظة</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>فولاذ مسنّن خشن (Coarse)</td><td>كيسنج قياسي، أنابيب سميكة الجدار</td><td>عض قوي — علامات أعمق</td></tr>
+      <tr><td>فولاذ مسنّن ناعم (Fine)</td><td>تيوبنج، كيسنج جدار رقيق، عزم متوسط</td><td>توازن بين العض والعلامات</td></tr>
+      <tr><td>براس / نحاس (Brass)</td><td>أنابيب مطليّة، Chrome، Cr13</td><td>علامات سطحية بس — الأفضل للتيوبنج المطلي</td></tr>
+      <tr><td>ألومنيوم / بلاستيك مقوّى</td><td>أنابيب خاصة وحساسة</td><td>عض أضعف — يحتاج ضبط ضغط/عزم أدق</td></tr>
+      <tr><td>ديات مقوّسة بمقاس الأنبوب</td><td>كل مقاس له ديات مطابقة</td><td>استخدام مقاس أكبر = تلامس نقطي = انبعاج</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <b>3 قواعد للديات</b>
+    <ul style="margin:6px 0 0">
+      <li>المقاس لازم يطابق قطر الأنبوب بالظبط (OD) — مش «قريب منه».</li>
+      <li>أي سن مكسور أو مصقول = تغيير فوري، مش «هيّا ماشية».</li>
+      <li>الدية الناعمة مش عيب — هي اختيار هندسي لحماية الأنبوب.</li>
+    </ul>
+  </div>
+
+  <h3>3.3 3 فكوك ولا 4؟</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>3 فكوك</th><th>4 فكوك</th></tr></thead>
+    <tbody>
+      <tr><td>التوزيع</td><td>120° بين كل فك</td><td>90° — تلامس أكثر توزّعًا</td></tr>
+      <tr><td>الأفضل لـ</td><td>معظم التيوبنج والكيسنج المتوسط</td><td>أقطار كبيرة وجدران رقيقة (تقليل الانبعاج)</td></tr>
+      <tr><td>العيب</td><td>ضغط تلامس أعلى</td><td>أثقل، صيانة أكثر، فك/تركيب أبطأ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote">كل علامة على الأنبوب ليها سبب: دية تالفة، مقاس غلط، ضغط عض زيادة، أو عزم زيادة. متقولش «الكلابة كده» — دوّر على السبب.</div>
+</section>
+
+<!-- ==================== MODULE 4 ==================== -->
+<section class="module" id="m4">
+  <div class="mod-head">
+    <div class="mod-num">4</div>
+    <h2>الهيدروليك: من الضغط للعزم <span>Hydraulic circuit &amp; torque control</span></h2>
+  </div>
+
+  <p>الكلابة الهيدروليكية ببساطة: <b>زيت مضغوط</b> بيدوّر <b>محرك</b>، والمحرك بيدوّر الترس الحلقي، والترس بيدوّر الفكوك. أي مشكلة في أي حلقة من السلسلة دي هتظهر في صورة «الكلابة ضعيفة» أو «العزم مش مظبوط».</p>
+
+  <figure>
+    <svg viewBox="0 0 940 520" role="img" aria-label="مخطط مبسط لدائرة القدرة الهيدروليكية من الخزان حتى المحرك والرجوع">
+      <defs>
+        <marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+        </marker>
+        <marker id="blu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+
+      <!-- دائرة عزم منفصلة -->
+      <rect x="30" y="30" width="300" height="86" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="180" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">حاسب العزم + خلية حمل</text>
+      <text x="180" y="86" text-anchor="middle" font-size="12.5" fill="#92400e">يقيس العزم الحقيقي (مستقل عن الضغط)</text>
+      <text x="180" y="104" text-anchor="middle" font-size="11.5" fill="#a16207">Load Cell → Torque Computer</text>
+      <line x1="105" y1="116" x2="105" y2="196" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+
+      <!-- صناديق -->
+      <g font-family="Segoe UI,Tahoma,sans-serif">
+        <!-- المحرك -->
+        <rect x="30" y="200" width="140" height="96" rx="12" fill="#0f766e" stroke="#0b4f4a" stroke-width="2"/>
+        <text x="100" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">محرك هيدروليكي</text>
+        <text x="100" y="260" text-anchor="middle" font-size="12" fill="#ccfbf1">يحوّل الضغط ← عزم</text>
+        <circle cx="100" cy="278" r="8" fill="none" stroke="#fbbf24" stroke-width="3"/>
+
+        <!-- الصمام الاتجاهي -->
+        <rect x="195" y="200" width="140" height="96" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+        <text x="265" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">صمام اتجاهي</text>
+        <text x="265" y="260" text-anchor="middle" font-size="12" fill="#475569">4/3 — أمام / خلف / محايد</text>
+
+        <!-- صمام الأمان -->
+        <rect x="360" y="200" width="140" height="96" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="430" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#991b1b">صمام أمان</text>
+        <text x="430" y="260" text-anchor="middle" font-size="12" fill="#991b1b">يحدد أقصى ضغط = أقصى عزم</text>
+
+        <!-- المضخة -->
+        <rect x="525" y="200" width="140" height="96" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+        <text x="595" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">مضخة</text>
+        <text x="595" y="260" text-anchor="middle" font-size="12" fill="#475569">تصرف + ضغط</text>
+
+        <!-- الخزان -->
+        <rect x="690" y="200" width="140" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="760" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#075985">خزان الزيت</text>
+        <text x="760" y="260" text-anchor="middle" font-size="12" fill="#075985">سحب + رجوع</text>
+        <line x1="706" y1="278" x2="814" y2="278" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 4"/>
+      </g>
+
+      <!-- خطوط الضغط (أحمر) -->
+      <g stroke="#dc2626" stroke-width="4" fill="none">
+        <line x1="688" y1="248" x2="668" y2="248" marker-end="url(#red)"/>
+        <line x1="523" y1="248" x2="503" y2="248" marker-end="url(#red)"/>
+        <line x1="358" y1="248" x2="338" y2="248" marker-end="url(#red)"/>
+        <line x1="193" y1="248" x2="173" y2="248" marker-end="url(#red)"/>
+      </g>
+      <text x="710" y="182" font-size="12.5" font-weight="700" fill="#dc2626">ضغط عالي</text>
+
+      <!-- خط الرجوع (أزرق) -->
+      <g stroke="#2563eb" stroke-width="4" fill="none">
+        <path d="M100,296 L100,400 L760,400 L760,298" marker-end="url(#blu)"/>
+      </g>
+      <text x="430" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">رجوع الزيت</text>
+      <rect x="404" y="404" width="76" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="442" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">مبرد</text>
+      <g stroke="#2563eb" stroke-width="2" fill="none">
+        <line x1="620" y1="404" x2="644" y2="404"/><line x1="620" y1="414" x2="644" y2="414"/>
+        <line x1="620" y1="424" x2="644" y2="424"/><line x1="620" y1="434" x2="644" y2="434"/>
+      </g>
+
+      <!-- عداد الضغط -->
+      <circle cx="300" cy="152" r="22" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+      <line x1="300" y1="152" x2="311" y2="139" stroke="#dc2626" stroke-width="2.5"/>
+      <line x1="300" y1="174" x2="300" y2="200" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="330" y="150" font-size="12.5" font-weight="700" fill="#0f172a">عداد ضغط</text>
+
+      <!-- أرقام -->
+      <g font-family="Segoe UI,Tahoma,sans-serif" font-size="13" font-weight="800">
+        <circle cx="48" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="48" y="223" text-anchor="middle" fill="#1f2937">5</text>
+        <circle cx="213" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="213" y="223" text-anchor="middle" fill="#1f2937">4</text>
+        <circle cx="378" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="378" y="223" text-anchor="middle" fill="#1f2937">3</text>
+        <circle cx="543" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="543" y="223" text-anchor="middle" fill="#1f2937">2</text>
+        <circle cx="708" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="708" y="223" text-anchor="middle" fill="#1f2937">1</text>
+      </g>
+    </svg>
+    <figcaption><b>رسم 3 —</b> مسار القدرة: خزان ← مضخة ← صمام أمان ← صمام اتجاهي ← محرك ← رجوع. سهم أحمر = ضغط، أزرق = رجوع.</figcaption>
+  </figure>
+
+  <h3>4.1 من الضغط للعزم — العلاقة اللي لازم تحفظها</h3>
+  <p>
+    العزم الخارج من المحرك يتناسب طرديًا مع <b>فرق الضغط</b> عليه. يعني تقريبًا:
+  </p>
+  <p style="text-align:center"><code>Torque ≈ k × Pressure</code></p>
+  <p>
+    فلو الكلابة عندها 2000 psi بتدي 9000 ft-lb، فنفس الكلابة على 2200 psi هتدي حوالي 9900 ft-lb.
+    وده سبب إن <b>صمام الأمان هو «سقف العزم»</b> — أي حد يرفع ضبطه «عشان تشد شوية» بيخلق خطر عزم زائد على كل الوصلات الجاية.
+  </p>
+
+  <table class="tbl">
+    <thead><tr><th>لو حصل كده</th><th>يؤثر إزاي على العزم</th><th>الفحص</th></tr></thead>
+    <tbody>
+      <tr><td>ضغط المضخة أقل من المطلوب</td><td>عزم أقل — الوصلة تطلع «رخوة»</td><td>عداد الضغط عند الحمل الكامل</td></tr>
+      <tr><td>صمام أمان مضبوط أقل</td><td>يفتح بدري — سقف عزم منخفض</td><td>قارن الضبط بكتالوج الشركة</td></tr>
+      <tr><td>صمام أمان مضبوط أعلى</td><td>عزم زائد — سحق/قص للأنبوب</td><td>ختم الضبط + سجل المعايرة</td></tr>
+      <tr><td>مدى تروس غلط (High بدل Low)</td><td>عزم أقل وسرعة أعلى — خطر على الوصلة</td><td>راجع لوحة المدى قبل الشد</td></tr>
+      <tr><td>تسريب داخلي في المحرك/الصمام</td><td>عزم ناقص وسخونة زيت</td><td>اختبار ضغط عند Stalled + قياس الرجوع</td></tr>
+      <tr><td>زيت بارد جدًا</td><td>ضغط عالي مزيف / بطء وتقطيع</td><td>سخّن الزيت للدرجة الموصى بها</td></tr>
+    </tbody>
+  </table>
+
+  <div class="danger">
+    <b>ممنوع تعديل صمام الأمان «بالتجربة»</b>
+    الضبط بيتعمل بجهاز معايرة وبقيمة من الشركة المصنّعة، ويُختم ويُسجَّل. أي تعديل ميداني غير موثّق = عزم غير معروف = خطر على البئر والفريق.
+  </div>
+
+  <h3>4.2 نقاط هيدروليكية عملية</h3>
+  <ul class="checks">
+    <li><b>مقبض Dead-man:</b> لو سبت المقبض، الكلابة تقف — اختبره قبل كل شيفت.</li>
+    <li><b>الخراطيم:</b> افحص التآكل والانتفاخ، وممنوع الخرطوم يعدّي على حافة معدنية حادة.</li>
+    <li><b>الزيت:</b> مستوى + لون + رائحة. زيت لبناني/محروق = مشكلة في التبريد أو التلوث.</li>
+    <li><b>الفلتر:</b> انسداد الفلتر أشهر سبب لضعف تدريجي.</li>
+    <li><b>البطارية/الريموت (لو موجود):</b> فقد الإشارة لازم يوقف الحركة، مش يكملها.</li>
+  </ul>
+
+  <h3>4.3 تمرين سريع</h3>
+  <div class="card">
+    <ol style="margin-bottom:0">
+      <li>كلابة بتدي 8000 ft-lb عند 1800 psi — لو رفعنا الضغط 10%، العزم المتوقع تقريبًا؟
+        <br><small>≈ 8800 ft-lb — العلاقة طردية بين الضغط والعزم.</small></li>
+      <li>العزم بيثبت عند قيمة منخفضة مهما لفّيت — أول حاجة تفحصها؟
+        <br><small>الديات (تآكل/مقاس/نوع) ثم الانزلاق، وبعدها ضغط النظام.</small></li>
+      <li>الزيت بيسخن وصمام الأمان بيفتح بدون حمل — السبب الأرجح؟
+        <br><small>صمام مضبوط على قيمة منخفضة (Bypass مستمر) أو تسريب داخلي.</small></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== MODULE 5 ==================== -->
+<section class="module" id="m5">
+  <div class="mod-head">
+    <div class="mod-num">5</div>
+    <h2>التشغيل خطوة بخطوة <span>Make-up &amp; break-out procedure</span></h2>
+  </div>
+
+  <p>الترتيب مش رفاهية: <b>Backup الأول، الكلابة بعدين</b>. لو عكست، هتلف الأنبوب كله بدل ما تربط الوصلة.</p>
+
+  <h3>5.1 قبل الشغل — 8 دقايق تمنع 8 ساعات مشاكل</h3>
+  <ul class="checks">
+    <li>الكلابة بالمقاس والقدرة الصح للأنبوب (راجع لوحة البيانات).</li>
+    <li>الديات سليمة ومطابقة لمادة الأنبوب (فولاذ/براس/Chrome).</li>
+    <li>البوابة بتقفل والإنترلوك بيمنع التشغيل وهي مفتوحة.</li>
+    <li>مستوى الزيت، مفيش تسريب، الفلتر نضيف، المبرد شغال.</li>
+    <li>خراطيم سليمة ومربوطة، ومفيش شد على الوصلات.</li>
+    <li>عداد الضغط شغال، وحاسب العزم متصفّر ومُعاير.</li>
+    <li>التعليق/الموازن مضبوط، وذراع العزم متثبت في نقطة سليمة.</li>
+    <li>منطقة الخطر فاضية، ومفيش حد في مسار الكلابة.</li>
+  </ul>
+
+  <h3>5.2 الربط (Make-up)</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>الخطوات</h4>
+      <ol>
+        <li>ارفع الأنبوب بالدلو ووجّهه (Stab) للوصلة السفلية — بمساعدة Stabbing Guide.</li>
+        <li>نزّل بلطف لحد بداية الخيط (Hand-tight) — <b>ممنوع</b> تدخل الكلابة والخيط متقاطع.</li>
+        <li>ثبّت <b>كلابة التثبيت</b> على الجزء السفلي.</li>
+        <li>تأكد إن فكوك الكلابة على <b>جسم الأنبوب</b>، مش على الوصلة أو الخيط.</li>
+        <li>اقفل البوابة وتأكد من القفل (Interlock).</li>
+        <li>ابدأ الدوران بسرعة منخفضة لحد «التلامس» (Shoulder).</li>
+        <li>بدّل لسرعة/عزم الشد النهائي واربط للعزم المستهدف.</li>
+        <li>راقب العدّاد/الرسم — العزم لازم يطلع تدريجي مش يقفز.</li>
+        <li>افصل الدوران، افتح البوابة، ارفع الكلابة.</li>
+        <li>سجّل قيمة العزم وعدد اللفات (لو مطلوب).</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>علامات إنك ماشي صح</h4>
+      <ul class="checks">
+        <li>زيادة عزم خطية بعد الـ Shoulder.</li>
+        <li>عدد لفات منطقي (عادة 1–2 لفة بعد التلامس حسب الوصلة).</li>
+        <li>مفيش صوت صرير أو طقطقة.</li>
+        <li>مفيش دوران للأنبوب السفلي مع الكلابة.</li>
+        <li>الوصلة ظاهرة بالكامل بعد الربط (مفيش خيط باين).</li>
+      </ul>
+      <div class="warn" style="margin-bottom:0">
+        <b>لو العزم قفز فجأة</b>
+        غالبًا <b>خيط متقاطع</b> أو وصلة مختلفة المقاس. قف فورًا — إكمال الربط بيكسر الخيط.
+      </div>
+    </div>
+  </div>
+
+  <h3>5.3 الفك (Break-out)</h3>
+  <ol>
+    <li>ثبّت كلابة التثبيت على الجزء السفلي (الأهم في الفك).</li>
+    <li>اضبط الصمام على وضع الفك (عكس اتجاه الربط).</li>
+    <li>ابدأ بسرعة منخفضة وعزم متدرّج.</li>
+    <li>لو الوصلة «لزقة»: استخدم نبضات/طرق خفيفة (Jarring) — مش رفع عزم مفاجئ.</li>
+    <li>أول ما الوصلة تفك، خفّف السرعة فورًا (خطر Kickback).</li>
+    <li>افتح البوابة بعد توقف الدوران تمامًا.</li>
+    <li>ارفع الأنبوب وسجّل أي ملاحظة على الخيط.</li>
+  </ol>
+
+  <div class="danger">
+    <b>Kickback — أخطر لحظة</b>
+    الوصلة المشدودة بتخزّن طاقة. لحظة الفك بتتحرر فجأة وبتلف الكلابة/الأنبوب بسرعة.
+    قف بعيد عن مسار الكلابة، ومتكونش ماسك حاجة في اتجاه الدوران.
+  </div>
+
+  <h3>5.4 أخطاء متكررة في الورش</h3>
+  <table class="tbl">
+    <thead><tr><th>الخطأ</th><th>النتيجة</th><th>الصح</th></tr></thead>
+    <tbody>
+      <tr><td>تشغيل بدون Backup محكم</td><td>لف الأنبوب بالكامل، فكّ الوصلة تحت الحمل، إصابة</td><td>Backup أولًا وبشد كافٍ</td></tr>
+      <tr><td>العض على الوصلة/الخيط</td><td>تلف الخيط وتسريب</td><td>الفكوك على جسم الأنبوب فقط</td></tr>
+      <tr><td>الربط بأقصى سرعة من الأول</td><td>خيط متقاطع + عزم غير متحكم فيه</td><td>بطيء للتلامس ثم شد</td></tr>
+      <tr><td>الاعتماد على «حس» المشغّل</td><td>عزم متفاوت من وصلة لوصلة</td><td>عدّاد/رسم + قيمة مكتوبة</td></tr>
+      <tr><td>فتح البوابة والكلابة بتلف</td><td>خطر إصابة مباشر</td><td>توقف تام ثم فتح</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== MODULE 6 ==================== -->
+<section class="module" id="m6">
+  <div class="mod-head">
+    <div class="mod-num">6</div>
+    <h2>العزم: الرقم اللي بيحدد كل حاجة <span>Make-up torque &amp; torque-turn</span></h2>
+  </div>
+
+  <h3>6.1 ليه العزم أهم من السرعة؟</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4 style="color:#b91c1c">عزم أقل من المطلوب</h4>
+      <ul class="checks">
+        <li>الوصلة مش بتوصل للكتف → <b>تسريب</b> تحت الضغط.</li>
+        <li>اهتزاز وفكّ ذاتي (Back-off) مع الشغل.</li>
+        <li>إجهاد متغير على الخيط → كسر مفاجئ.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:#b91c1c">عزم أعلى من المطلوب</h4>
+      <ul class="checks">
+        <li>تشوّه الخيط و«Galling» (لحام بارد).</li>
+        <li>انتفاخ الوصلة (Coupling swelling) وفقدان الإحكام.</li>
+        <li>صعوبة/استحالة الفك بعدين، واحتمال قص جسم الأنبوب.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quote">العزم مش «أكتر = أحسن». العزم = رقم هندسي له حد أدنى وحد أقصى، والصح هو اللي في النص.</div>
+
+  <h3>6.2 من فين تجيب القيمة؟</h3>
+  <ol>
+    <li><b>مصنّع الوصلة (Connection Manufacturer)</b> — الجدول الرسمي حسب النوع والمقاس والوزن.</li>
+    <li><b>برنامج العميل / إجراءات الشركة</b> — هو اللي بيحكم ميدانيًا.</li>
+    <li><b>المراجع:</b> API RP 5C1 (العناية واستخدام الكيسنج والتيوبنج)، API Spec 5CT (المواصفات)، نشرة الشركة للـ Torque-Turn.</li>
+  </ol>
+  <div class="warn">
+    <b>متستخدمش «رقم من النت» أو «رقم زميل»</b>
+    نفس المقاس ممكن يكون له عزمين مختلفين حسب نوع الخيط (BTC / STC / LTC / Premium) وسماكة الجدار ونوع الـ Dope.
+  </div>
+
+  <h3>6.3 اقرأ الرسم — Torque vs Turns</h3>
+
+  <figure class="narrow">
+    <svg viewBox="0 0 760 486" role="img" aria-label="رسم بياني للعزم مقابل عدد اللفات يوضح منطقة الدوران الحر ونقطة التلامس وخط العزم المستهدف ومنطقة الخطر">
+      <defs>
+        <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+        </marker>
+      </defs>
+
+      <!-- منطقة الخطر -->
+      <rect x="90" y="70" width="600" height="80" fill="#fee2e2" opacity=".65"/>
+      <text x="676" y="92" text-anchor="end" font-size="12.5" font-weight="700" fill="#991b1b">منطقة عزم زائد — خطر تلف</text>
+
+      <!-- شبكة -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="90" y1="318" x2="690" y2="318"/><line x1="90" y1="256" x2="690" y2="256"/>
+        <line x1="90" y1="194" x2="690" y2="194"/><line x1="90" y1="132" x2="690" y2="132"/>
+      </g>
+
+      <!-- محاور -->
+      <line x1="90" y1="70" x2="90" y2="380" stroke="#334155" stroke-width="2"/>
+      <line x1="90" y1="380" x2="710" y2="380" stroke="#334155" stroke-width="2" marker-end="url(#ax)"/>
+      <text x="400" y="448" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">عدد اللفات بعد التلامس (Turns) ←</text>
+      <text transform="translate(42,225) rotate(-90)" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">العزم (ft-lb)</text>
+
+      <!-- خط العزم المستهدف -->
+      <line x1="90" y1="150" x2="690" y2="150" stroke="#b91c1c" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="678" y="142" text-anchor="end" font-size="12.5" font-weight="800" fill="#b91c1c">العزم المستهدف (Target)</text>
+
+      <!-- منحنى الربط -->
+      <path d="M110,368 C180,366 250,363 300,357 C335,353 352,345 372,326 L640,152"
+            fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+      <!-- استمرار لو زود -->
+      <path d="M640,152 L672,132" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="6 5"/>
+
+      <!-- نقطة التلامس -->
+      <circle cx="300" cy="357" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+      <line x1="300" y1="357" x2="300" y2="392" stroke="#92400e" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="300" y="408" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Shoulder</text>
+
+      <!-- الانزلاق -->
+      <line x1="300" y1="357" x2="660" y2="357" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <text x="640" y="348" text-anchor="end" font-size="11.5" font-weight="700" fill="#475569">لو الفكوك بتنزلق: العزم يثبت هنا</text>
+
+      <!-- تعليقات -->
+      <text x="120" y="336" font-size="12" fill="#0f766e">دوران حر (بدون شد)</text>
+      <text x="470" y="238" font-size="12" fill="#0f766e">شد خطي = ربط سليم</text>
+      <text x="676" y="120" text-anchor="end" font-size="12.5" font-weight="800" fill="#991b1b">✕ قص / تلف</text>
+    </svg>
+    <figcaption><b>رسم 4 —</b> شكل المنحنى السليم: مرحلة حرة، ثم «كتف» عند التلامس، ثم خط مستقيم للعزم المستهدف. أي انحراف عن الشكل ده = تحقيق.</figcaption>
+  </figure>
+
+  <h3>6.4 إزاي تحكم على الرسم؟</h3>
+  <table class="tbl">
+    <thead><tr><th>شكل المنحنى</th><th>المعنى</th><th>الإجراء</th></tr></thead>
+    <tbody>
+      <tr><td>خط مستقيم صاعد بعد الكتف لحد الهدف</td><td>ربط سليم</td><td>كمّل وسجّل</td></tr>
+      <tr><td>عزم يثبت منخفض مهما لفّيت</td><td>انزلاق فكوك / خيط تالف / مقاس غلط</td><td>قف، افحص الديات والمقاس والخيط</td></tr>
+      <tr><td>قفزة عزم مفاجئة قبل الكتف</td><td>خيط متقاطع أو جسم غريب</td><td>فك فورًا وافحص الخيط</td></tr>
+      <tr><td>كتف متأخر جدًا (لفات كتير)</td><td>الوصلة مش داخلة صح / خيط مختلف</td><td>تأكد من نوع الوصلة والـ Stab</td></tr>
+      <tr><td>عزم بيوصل الهدف قبل الكتف</td><td>خيط تالف أو مقاس غلط</td><td>فك وافحص — متكملش</td></tr>
+      <tr><td>العزم بينزل بعد ما وصل</td><td>انزلاق أو تسريب في الهيدروليك</td><td>راجع الفكوك والضغط</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.5 سجل عزم بسيط (قالب للطباعة)</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th>رقم الوصلة</th><th>القطر / الوزن</th><th>نوع الخيط</th><th>العزم المستهدف</th><th>العزم المسجّل</th><th>اللفات</th><th>ملاحظة</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== MODULE 7 ==================== -->
+<section class="module" id="m7">
+  <div class="mod-head">
+    <div class="mod-num">7</div>
+    <h2>الأعطال وطرق حلها <span>Troubleshooting map</span></h2>
+  </div>
+
+  <p>قبل ما تدوّر على العطل، ثبّت المنهج. العشوائية بتضيّع وقت وبتخلّي الناس تغيّر قطع سليمة.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h4>منهجية 5 خطوات</h4>
+      <ol>
+        <li><b>أوقف بأمان:</b> نزّل الحمل، افصل الدوران، ثبّت البوابة.</li>
+        <li><b>صنّف:</b> ميكانيكي (فكوك/ترس) — هيدروليكي (ضغط/تسريب) — كهربي (ريموت/حساس) — تشغيلي (إجراء/مقاس).</li>
+        <li><b>اعزل:</b> اختبر جزء واحد في المرة. متغيّرش حاجتين مع بعض.</li>
+        <li><b>أصلح واختبر:</b> بدون حمل الأول، وبعدها بحمل مراقب.</li>
+        <li><b>سجّل:</b> العَرَض، السبب، القطعة، الوقت — عشان يتكرر ما يتكررش.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>قاعدة 80 / 20</h4>
+      <p>معظم أعطال «الكلابة ضعيفة» بترجع لواحد من أربعة:</p>
+      <ul class="checks">
+        <li><b>الديات</b> (تالفة/مقاس غلط/نوع غلط).</li>
+        <li><b>الفلتر</b> (مسدود → ضغط ناقص).</li>
+        <li><b>ضبط الضغط</b> (صمام أمان غلط).</li>
+        <li><b>الإنترلوك/البوابة</b> (مش مقفولة → مفيش تشغيل).</li>
+      </ul>
+      <p style="margin:0"><small>ابدأ دائمًا بالأربعة دول قبل ما تفك أي حاجة.</small></p>
+    </div>
+  </div>
+
+  <h3>7.1 جدول الأعطال الشامل — 24 عطلًا</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th style="width:34px">#</th><th style="width:19%">العَرَض</th><th style="width:27%">الأسباب المحتملة</th><th style="width:24%">الفحص السريع</th><th>الحل</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>1</b></td>
+        <td class="sym">الكلابة لا تدور أو بطيئة جدًا</td>
+        <td class="cause">ضغط منخفض؛ فلتر مسدود؛ زيت بارد؛ تسريب داخلي في المحرك/الصمام؛ خرطوم مضغوط؛ أمر غير كامل من المقبض</td>
+        <td class="chk">عداد الضغط عند الحمل؛ صوت المضخة؛ حالة الفلتر؛ درجة الزيت</td>
+        <td class="fix">اضبط الضغط حسب الكتالوج؛ غيّر الفلتر؛ سخّن الزيت؛ أصلح الصمام/المحرك؛ افحص الخراطيم</td>
+      </tr>
+      <tr>
+        <td><b>2</b></td>
+        <td class="sym">عزم ضعيف — يتوقف عند التلامس</td>
+        <td class="cause">صمام أمان منخفض؛ مدى تروس غلط (High)؛ تآكل المحرك؛ انزلاق ديات؛ محدد العزم مضبوط غلط</td>
+        <td class="chk">ضغط الـ Stall مقابل الكتالوج؛ وضع المدى؛ شكل علامات الديات</td>
+        <td class="fix">ضبط الصمام بجهاز معايرة؛ اختيار المدى الصح؛ عمرة/استبدال المحرك؛ تغيير الديات</td>
+      </tr>
+      <tr>
+        <td><b>3</b></td>
+        <td class="sym">انزلاق الفكوك وخدوش على الأنبوب</td>
+        <td class="cause">ديات مصقولة أو مكسورة؛ مقاس أكبر من الـ OD؛ ديات كيسنج على تيوبنج؛ زيت/شحم على الأنبوب؛ كامة أو حامل فك تالف</td>
+        <td class="chk">العض نقطي ولا خط؟؛ عمق العلامات؛ مطابقة الدية للقطر</td>
+        <td class="fix">ديات بالمواصفة الصح؛ تنظيف الأنبوب؛ استبدال الكامة/الحامل</td>
+      </tr>
+      <tr>
+        <td><b>4</b></td>
+        <td class="sym">الأنبوب بيلف مع الكلابة</td>
+        <td class="cause">Backup غير محكم؛ ديات Backup تالفة؛ ذراع رد الفعل غير مثبت؛ جدار رقيق</td>
+        <td class="chk">هل الجزء السفلي بيلف؟؛ هل البوابة مقفولة؟</td>
+        <td class="fix">أحكم Backup؛ ديات أعرض؛ ثبّت الذراع؛ ابدأ بسرعة منخفضة</td>
+      </tr>
+      <tr>
+        <td><b>5</b></td>
+        <td class="sym">عزم زائد أو غير متحكم فيه</td>
+        <td class="cause">عداد/حاسب غير معاير؛ صمام أمان عالي؛ ذراع عزم مرتخي أو خلية تالفة؛ مدى تروس غلط</td>
+        <td class="chk">قارن العداد بجهاز معايرة؛ ربط الذراع والكابل؛ وضع المدى</td>
+        <td class="fix">معايرة؛ ضبط الصمام؛ إصلاح الذراع/الخلية؛ الاعتماد على Torque-Turn</td>
+      </tr>
+      <tr>
+        <td><b>6</b></td>
+        <td class="sym">الوصلة مش بتفك (Break-out)</td>
+        <td class="cause">عزم ربط سابق زائد؛ صدأ/Galling؛ انزلاق فكوك؛ قدرة الكلابة أقل؛ خيط متضرر</td>
+        <td class="chk">هل العزم بيوصل للسقف بدون دوران؟؛ حالة الخيط</td>
+        <td class="fix">Backup سليم + عزم متدرج ونبضات؛ سوائل تخليص؛ كلابة بقدرة أعلى؛ خطة تدخل ميكانيكي</td>
+      </tr>
+      <tr>
+        <td><b>7</b></td>
+        <td class="sym">تسريب زيت خارجي</td>
+        <td class="cause">سيلات؛ خراطيم؛ وصلات؛ مانيفولد مشروخ؛ حرارة عالية</td>
+        <td class="chk">مكان التسريب تحت الضغط؛ آثار زيت على الأرض</td>
+        <td class="fix">استبدال السيل/الخرطوم؛ شد الوصلة بعزم؛ استبدال المانيفولد</td>
+      </tr>
+      <tr>
+        <td><b>8</b></td>
+        <td class="sym">سخونة زيت زيادة</td>
+        <td class="cause">نقص زيت؛ مبرد مسدود أو مروحة موقوفة؛ صمام أمان بيفتح باستمرار؛ حمل مستمر؛ نوع زيت غلط</td>
+        <td class="chk">درجة الزيت؛ حالة المبرد؛ هل الصمام بيفتح بدون حمل</td>
+        <td class="fix">تعويض الزيت؛ تنظيف المبرد؛ إصلاح سبب الـ Bypass؛ الزيت الموصى به</td>
+      </tr>
+      <tr>
+        <td><b>9</b></td>
+        <td class="sym">ضوضاء / اهتزاز / «كهربة»</td>
+        <td class="cause">هواء في السحب (نقص زيت/تسريب)؛ كافيتيشن؛ محاذاة غلط؛ ترس أو بيرنج تالف</td>
+        <td class="chk">مستوى الزيت؛ الصوت من المضخة ولا من التروس</td>
+        <td class="fix">تعويض الزيت؛ إحكام السحب؛ محاذاة؛ عمرة التروس</td>
+      </tr>
+      <tr>
+        <td><b>10</b></td>
+        <td class="sym">دوران مستمر في الوضع المحايد</td>
+        <td class="cause">تسريب داخلي في الصمام؛ سيلات المحرك؛ صمام تحكم مرتخي</td>
+        <td class="chk">هل بيلف ببطء بدون أمر؟</td>
+        <td class="fix">أوقف التشغيل فورًا — خطر؛ إصلاح/استبدال الصمام</td>
+      </tr>
+      <tr>
+        <td><b>11</b></td>
+        <td class="sym">عداد العزم لا يقرأ أو متقلب</td>
+        <td class="cause">كابل مقطوع؛ خلية حمل تالفة؛ اتصال مرتخي؛ تداخل كهربي؛ رطوبة؛ معايرة منتهية</td>
+        <td class="chk">القراءة عند الصفر؛ حركة الكابل؛ تاريخ المعايرة</td>
+        <td class="fix">إصلاح الكابل؛ تصفير/معايرة؛ استبدال الخلية</td>
+      </tr>
+      <tr>
+        <td><b>12</b></td>
+        <td class="sym">البوابة لا تُغلق أو الإنترلوك لا يسمح</td>
+        <td class="cause">أوساخ/تشوه؛ لاتش تالف؛ عدم محاذاة؛ حساس أمان معطل</td>
+        <td class="chk">تجربة القفل بدون حمل؛ حركة اللاتش</td>
+        <td class="fix">تنظيف/تشحيم/استبدال؛ <b>ممنوع تعطيل الإنترلوك</b></td>
+      </tr>
+      <tr>
+        <td><b>13</b></td>
+        <td class="sym">رجوع مفاجئ عند الفك (Kickback)</td>
+        <td class="cause">طاقة مخزنة في الوصلة؛ فك سريع؛ شخص في مسار الدوران؛ Backup غير محكم</td>
+        <td class="chk">سرعة الفك؛ وضعيات الفريق؛ حالة الوصلة</td>
+        <td class="fix">سرعة منخفضة؛ إخلاء المنطقة؛ Backup سليم</td>
+      </tr>
+      <tr>
+        <td><b>14</b></td>
+        <td class="sym">تلف الأنبوب: انبعاج / قص / خدوش عميقة</td>
+        <td class="cause">ضغط عض زائد؛ ديات غلط؛ عزم زائد؛ جدار رقيق؛ أنبوب غير مدعوم</td>
+        <td class="chk">قياس العلامات؛ مراجعة العزم المسجّل؛ مطابقة المعدات للأنبوب</td>
+        <td class="fix">إيقاف وتقييم؛ استبعاد الأنبوب حسب المعايير؛ تعديل الإعدادات والديات</td>
+      </tr>
+      <tr>
+        <td><b>15</b></td>
+        <td class="sym">تآكل سريع للديات</td>
+        <td class="cause">عض على الوصلة/الخيط؛ أسطح أنبوب خشنة؛ ضغط عض عالي؛ ديات غير أصلية</td>
+        <td class="chk">مكان التآكل (على الخيط؟)؛ جودة الديات</td>
+        <td class="fix">العض على الجسم فقط؛ ديات بمواصفة المصنّع؛ ضبط الضغط</td>
+      </tr>
+      <tr>
+        <td><b>16</b></td>
+        <td class="sym">لا استجابة من الريموت/الطوارئ</td>
+        <td class="cause">بطارية؛ فقد إشارة؛ صمام Solenoid؛ ضفيرة تالفة</td>
+        <td class="chk">زر الإيقاف الطارئ؛ الريموت؛ الإشارة</td>
+        <td class="fix">استبدال بطارية/كابل؛ اختبار الإيقاف قبل كل شيفت</td>
+      </tr>
+      <tr>
+        <td><b>17</b></td>
+        <td class="sym">خيط متقاطع عند الربط</td>
+        <td class="cause">Stab غلط؛ سرعة بداية عالية؛ أنبوب مائل؛ خيط تالف أصلًا</td>
+        <td class="chk">هل أول لفة بتدخل بسهولة؟</td>
+        <td class="fix">فك فورًا؛ تنظيف الخيط؛ إعادة Stab بتوجيه؛ استبعاد الأنبوب</td>
+      </tr>
+      <tr>
+        <td><b>18</b></td>
+        <td class="sym">فقد قدرة تدريجي بعد ساعة شغل</td>
+        <td class="cause">زيت سخن؛ فلتر بيتسد؛ تسريب داخلي بيسخّن؛ مضخة تضعف</td>
+        <td class="chk">قارن القدرة قبل/بعد السخونة؛ ضغط الـ Stall</td>
+        <td class="fix">تبريد؛ تغيير فلتر؛ عمرة المضخة/المحرك</td>
+      </tr>
+
+      <tr>
+        <td><b>19</b></td>
+        <td class="sym">رأس الكلابة لا يدور <small>(TEDA KHT)</small></td>
+        <td class="cause">وحدة القدرة مش بتدي ضغط؛ الصمام اليدوي للاتجاه تالف؛ آلية تغيير السرعة فشلت</td>
+        <td class="chk">ضغط الوحدة؛ استجابة الصمام؛ وضع عصا التغيير</td>
+        <td class="fix">افحص محطة القدرة؛ استبدل الصمام؛ إصلاح آلية التغيير</td>
+      </tr>
+      <tr>
+        <td><b>20</b></td>
+        <td class="sym">سرعة الرأس غير كافية <small>(TEDA KHT)</small></td>
+        <td class="cause">ضغط أو إزاحة المضخة غير كافيين؛ تسريب كبير في المحرك أو صمام الاتجاه</td>
+        <td class="chk">الضغط تحت الحمل؛ مقارنة التصرف بالمواصفة</td>
+        <td class="fix">افحص محطة القدرة؛ استبدل المحرك أو الصمام</td>
+      </tr>
+      <tr>
+        <td><b>21</b></td>
+        <td class="sym">انزلاق رأس الكلابة <small>(TEDA KHT)</small></td>
+        <td class="cause">مقاس الفك غير مناسب؛ الكلابة غير مستوية؛ سن الترس متآكل؛ أسنان مليانة رايش؛ شريط الفرامل مرتخي أو تالف؛ رولر الفك لا يدور</td>
+        <td class="chk">مقاس الفك؛ ميزان التعليق؛ حالة الأسنان؛ شد شريط الفرامل</td>
+        <td class="fix">فك مناسب؛ ضبط الاستواء؛ ترس جديد؛ تنظيف الأسنان؛ ضبط/استبدال الفرامل؛ إصلاح الرولر</td>
+      </tr>
+      <tr>
+        <td><b>22</b></td>
+        <td class="sym">العزم لا يوصل للقيمة المقدرة <small>(TEDA KHT)</small></td>
+        <td class="cause">ضغط الوحدة منخفض أو إزاحة المضخة قليلة؛ المحرك أو صمام الاتجاه تالف؛ زيت ناقص في سلندر العزم أو سيل تالف؛ عدّاد العزم تالف</td>
+        <td class="chk">ضغط الـ Stall؛ مستوى زيت سلندر العزم؛ قراءة العداد</td>
+        <td class="fix">اضبط حسب دليل وحدة القدرة؛ أصلح/استبدل؛ أضف زيت أو استبدل السيل؛ أصلح العداد</td>
+      </tr>
+      <tr>
+        <td><b>23</b></td>
+        <td class="sym">المحرك بيلف والرأس مش بيلف أو بيقف تحت حمل خفيف <small>(TEDA KHT)</small></td>
+        <td class="cause">آلية تغيير السرعة فشلت؛ تسريب كبير في المحرك/الصمام؛ تروس الصندوق تالفة</td>
+        <td class="chk">صوت التروس؛ وضع عصا التغيير؛ الضغط عند الحمل</td>
+        <td class="fix">أصلح آلية التغيير؛ أصلح المحرك/الصمام؛ افحص صندوق التروس</td>
+      </tr>
+      <tr>
+        <td><b>24</b></td>
+        <td class="sym">الفكوك مش بتعض والترس بيلف <small>(شريط الفرامل)</small></td>
+        <td class="cause">شريط الفرامل مرتخي — كارت الفك مش بيلف مع الترس، فالكامة مش بتشتغل</td>
+        <td class="chk">هل الكارت بيلف مع الترس؟؛ علامات عض خفيفة أو مفيش</td>
+        <td class="fix">شد مسمار ضبط شريط الفرامل حسب دليل المصنّع</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h3>7.2 أعطال «خاصة بالكيسنج»</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>الأنبوب اتسحق أو اتشوّه (Crushing / Ovality)</h4>
+      <ul>
+        <li><b>السبب:</b> ديات بمقاس أكبر + ضغط عض عالي + عزم زائد على جدار رقيق.</li>
+        <li><b>العلامة:</b> العض على شكل نقط/خطوط مركزة، والأنبوب مش دائري بعد الفك.</li>
+        <li><b>الحل:</b> ديات مقوّسة بالمقاس، 4 فكوك للأقطار الكبيرة، وضبط الضغط على قيمة الكتالوج.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>الوصلة «بتنتفخ» أو بتلزق</h4>
+      <ul>
+        <li><b>السبب:</b> عزم زائد + Dope زيادة + سرعة عالية عند التلامس (Galling).</li>
+        <li><b>العلامة:</b> صعوبة فك، خيط «ملحوم»، انتفاخ عند الكوبلن.</li>
+        <li><b>الحل:</b> التزم بالعزم، Dope بالكمية الصح، وابدأ بطيء لحد الكتف.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>7.3 أعطال «خاصة بالتيوبنج»</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>خدوش في الطلاء (Chrome / Plastic)</h4>
+      <ul>
+        <li><b>السبب:</b> ديات فولاذية خشن على أنبوب مطلي، أو ديات غير مطابقة.</li>
+        <li><b>النتيجة:</b> تآكل موضعي وكوروزن بعدين.</li>
+        <li><b>الحل:</b> ديات براس/ناعمة، وتنظيف الديات من الرايش.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>الوصلة بتفك لوحدها (Back-off)</h4>
+      <ul>
+        <li><b>السبب:</b> عزم أقل من المطلوب، أو اهتزاز/حمل متغير.</li>
+        <li><b>العلامة:</b> تسريب أو فقدان ضغط بعد التشغيل.</li>
+        <li><b>الحل:</b> عزم مطابق للجدول، ومراجعة الرسم للتأكد من الوصول للكتف.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>7.4 قبل ما تتهم الكلابة</h3>
+  <div class="note">
+    في حالات كتير الكلابة سليمة والمشكلة في مكان تاني:
+    <b>وصلة مختلفة</b> عن المسجّل، <b>خيط تالف من المصدر</b>، <b>Dope نوعه غلط</b>،
+    <b>الأنبوب مش متمركز</b>، أو <b>العداد نفسه</b> محتاج معايرة.
+    راجع البيانات قبل ما تفك مسمار واحد.
+  </div>
+</section>
+
+<!-- ==================== MODULE 8 ==================== -->
+<section class="module" id="m8">
+  <div class="mod-head">
+    <div class="mod-num">8</div>
+    <h2>الصيانة الوقائية <span>Preventive maintenance</span></h2>
+  </div>
+
+  <p>الصيانة مش «لما تبوظ»: الكلابة اللي بتصان صح بتعيش أطول وبتدي عزم ثابت.</p>
+
+  <h3>8.1 جدول الصيانة</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:16%">الدورية</th><th>المطلوب</th><th style="width:28%">معيار القبول</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>قبل كل شيفت</b><br><small>Daily</small></td>
+        <td>الديات — البوابة والإنترلوك — الزيت — التسريبات — الخراطيم — العدادات — Dead-man والإيقاف</td>
+        <td>لا تآكل/كسر، قفل سليم، لا تسريب، قراءة صفرية سليمة</td>
+      </tr>
+      <tr>
+        <td><b>أسبوعيًا</b></td>
+        <td>تشحيم نقاط الشحم — شد المسامير — فحص الكامات وحوامل الفك — تنظيف المبرد — فحص الفلتر</td>
+        <td>حركة الفك ناعمة بدون «زحلقة»</td>
+      </tr>
+      <tr>
+        <td><b>شهريًا</b></td>
+        <td>فحص الترس الحلقي والبنيون — عينة زيت — فحص السيلات — اختبار الضغط — مراجعة سجل الأعطال</td>
+        <td>لا شروخ/تآكل غير طبيعي، زيت نضيف</td>
+      </tr>
+      <tr>
+        <td><b>ربع سنوي</b></td>
+        <td>فحص شامل للفكوك والكامات — استبدال الفلاتر — فحص الهيكل واللحامات — فحص التعليق والوايرات</td>
+        <td>مطابقة تقرير الفحص الفني</td>
+      </tr>
+      <tr>
+        <td><b>سنويًا / حسب الشركة</b></td>
+        <td><b>معايرة العزم</b> (Load Cell + Computer) — عمرة المحرك/المضخة — فحص شامل موثّق</td>
+        <td>شهادة معايرة سارية + ملصق على الجهاز</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 الديات: امتى تتغير؟</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>غيّرها فورًا لو</h4>
+      <ul class="checks">
+        <li>سن مكسور أو مطحون تمامًا (لسه بيعض بالجسم مش بالسن).</li>
+        <li>العض بقى «خط مصقول» بدل خطوط واضحة.</li>
+        <li>الدية مش قاعد صح في الحامل (بتتحرك).</li>
+        <li>فيه رايش/شحم متصلب في السنون.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>عادات بتطوّل عمرها</h4>
+      <ul class="checks">
+        <li>نظّف الديات بعد كل وصلة (هوا/فرشة).</li>
+        <li>متستخدمش كلابة أكبر على أنبوب أصغر «بالتعويض».</li>
+        <li>متعضّش على الوصلة أو منطقة الخيط.</li>
+        <li>خزّن الديات في مكان جاف ومتشحمش بزيادة.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>8.3 الزيت: أهم 5 حاجات</h3>
+  <ol>
+    <li><b>المستوى:</b> بين العلامتين والجهاز واقف على أرض مستوية.</li>
+    <li><b>النظافة:</b> أي تلوث = تآكل المحرك والصمامات.</li>
+    <li><b>اللون:</b> عسلي فاتح مقبول — غامق/لبني = تغيير.</li>
+    <li><b>الحرارة:</b> التزم بمدى الشركة؛ سخونة مستمرة بتقصّر عمر السيلات.</li>
+    <li><b>الفلتر:</b> أرخص قطعة بتمنع أغلى عطل.</li>
+    <li><b>السجل:</b> ملف لكل كلابة (الرقم، الساعات، الأعطال، القطع، المعايرة) — بدون سجل التشخيص بيبقى تخمين.</li>
+  </ol>
+</section>
+
+<!-- ==================== MODULE 9 ==================== -->
+<section class="module" id="m9">
+  <div class="mod-head">
+    <div class="mod-num">9</div>
+    <h2>السلامة <span>Safety &amp; exclusion zones</span></h2>
+  </div>
+
+  <p>الكلابة فيها طاقة دوارة + ضغط هيدروليكي عالي + أوزان معلّقة. أي واحدة منهم كفاية لصابة خطيرة.</p>
+
+
+  <h3>9.1 عشر قواعد غير قابلة للتفاوض</h3>
+  <ol>
+    <li><b>اليد بعيد:</b> ممنوع أي جزء من الجسم جوه نطاق الفكوك أو البوابة وهي شغالة.</li>
+    <li><b>البوابة والإنترلوك:</b> متشغّلش والبوابة مفتوحة، ومتعطّلش الإنترلوك أبدًا.</li>
+    <li><b>Dead-man:</b> اختبره كل شيفت — لازم يوقف الحركة أول ما تسيب المقبض.</li>
+    <li><b>منطقة الخطر:</b> مفيش حد في مسار الدوران/Kickback أثناء الفك.</li>
+    <li><b>Backup قبل الكلابة:</b> بدون رد فعل محكم، الأنبوب بيلف وبيصيب.</li>
+    <li><b>الضغط المخزّن:</b> افصل الضغط وفرّغ الخطوط قبل أي فك للخراطيم.</li>
+    <li><b>الخراطيم:</b> ممنوع الشد/الثني الحاد/المرور على حواف — خطر «Whip» لو انفجرت.</li>
+    <li><b>الأوزان المعلّقة:</b> ممنوع الوقوف تحت الكلابة/الأنبوب أثناء الرفع.</li>
+    <li><b>PPE:</b> خوذة، نظارة، قفازات مناسبة، حذاء سلامة، وسترة عالية الوضوح.</li>
+    <li><b>الإيقاف الطارئ:</b> لازم يكون في متناول اليد ومُختبر قبل بداية الشيفت.</li>
+  </ol>
+
+    <figure>
+    <svg viewBox="0 0 760 560" role="img" aria-label="عرض أفقي لمناطق الخطر حول كلابة القدرة وموضع المشغل الآمن">
+      <defs>
+        <pattern id="hz" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#ef4444" stroke-width="3" opacity=".35"/>
+        </pattern>
+      </defs>
+
+      <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">عرض أفقي (من فوق) — منطقة العمل</text>
+
+      <!-- مناطق الخطر -->
+      <path d="M380,300 L593,151 A260,260 0 0 1 593,449 Z" fill="#fee2e2" stroke="#ef4444" stroke-width="2" stroke-dasharray="8 6"/>
+      <path d="M380,300 L167,151 A260,260 0 0 0 167,449 Z" fill="#fee2e2" stroke="#ef4444" stroke-width="2" stroke-dasharray="8 6"/>
+
+      <!-- الجسم -->
+      <circle cx="380" cy="300" r="122" fill="none" stroke="#0f766e" stroke-width="62"/>
+      <g transform="rotate(108 380 300)">
+        <circle cx="380" cy="300" r="122" fill="none" stroke="#ffffff" stroke-width="64" stroke-dasharray="116 650"/>
+      </g>
+      <circle cx="380" cy="300" r="44" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+
+      <!-- ذراع العزم -->
+      <rect x="500" y="266" width="206" height="24" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="700" cy="278" r="7" fill="#b45309"/>
+
+      <!-- علامات ممنوع -->
+      <text x="560" y="312" font-size="38" font-weight="800" fill="#dc2626" text-anchor="middle">✕</text>
+      <text x="200" y="312" font-size="38" font-weight="800" fill="#dc2626" text-anchor="middle">✕</text>
+      <text x="560" y="342" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">ممنوع الوقوف</text>
+      <text x="200" y="342" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">ممنوع الوقوف</text>
+
+      <!-- المشغل -->
+      <circle cx="380" cy="482" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <circle cx="380" cy="474" r="6" fill="#16a34a"/>
+      <line x1="380" y1="480" x2="380" y2="496" stroke="#16a34a" stroke-width="4"/>
+      <line x1="380" y1="484" x2="368" y2="492" stroke="#16a34a" stroke-width="4"/>
+      <line x1="380" y1="484" x2="392" y2="492" stroke="#16a34a" stroke-width="4"/>
+      <line x1="380" y1="496" x2="370" y2="510" stroke="#16a34a" stroke-width="4"/>
+      <line x1="380" y1="496" x2="390" y2="510" stroke="#16a34a" stroke-width="4"/>
+      <text x="380" y="540" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">وقفة المشغل — خارج مسار الدوران</text>
+
+      <!-- البوابة -->
+      <text x="196" y="452" font-size="12.5" font-weight="700" fill="#0b4f4a">البوابة (Door)</text>
+      <line x1="262" y1="444" x2="286" y2="396" stroke="#0b4f4a" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+      <!-- مسار الذراع -->
+      <text x="600" y="120" font-size="12.5" font-weight="700" fill="#b45309">مسار ذراع العزم</text>
+      <line x1="636" y1="128" x2="688" y2="272" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+    </svg>
+    <figcaption><b>رسم 5 —</b> المنطقتان الحمراوان هما مسار دوران/رد الفعل. ممنوع الوقوف فيهما أثناء التشغيل، واليد ممنوع تدخل أي جزء متحرك.</figcaption>
+  </figure>
+<div class="danger">
+    <b>أخطر 3 لحظات</b>
+    <ol style="margin:6px 0 0">
+      <li><b>Kickback</b> لحظة فك وصلة مشدودة — طاقة مخزنة بتتحرر فجأة.</li>
+      <li><b>فكّ الوصلة تحت الحمل</b> — الأنبوب بيسقط أو يلف.</li>
+      <li><b>رفع/إنزال الكلابة</b> — اصطدام أو انحشار بين الأنبوب والجسم.</li>
+    </ol>
+  </div>
+
+  <div class="warn">
+    <b>لو حصل تسريب ضغط مفاجئ</b>
+    ابعد فورًا عن مسار الخرطوم، وأوقف المضخة من بعيد، ومتقربش من التسريب بيدك (الزيت المضغوط بيخترق الجلد).
+  </div>
+</section>
+
+<!-- ==================== GLOSSARY ==================== -->
+<section class="module appendix" id="glossary">
+  <div class="mod-head">
+    <div class="mod-num">+</div>
+    <h2>مسرد المصطلحات <span>Glossary</span></h2>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th style="width:26%">المصطلح</th><th style="width:26%">English</th><th>المعنى ببساطة</th></tr></thead>
+    <tbody>
+      <tr><td>كلابة قدرة</td><td>Power Tong</td><td>أداة هيدروليكية/ميكانيكية للف الوصلات بعزم محسوب</td></tr>
+      <tr><td>كلابة تثبيت</td><td>Backup Tong</td><td>تمسك الجزء السفلي وتمنع لفّه مع الكلابة</td></tr>
+      <tr><td>كيسنج</td><td>Casing</td><td>أنابيب تبطين البئر</td></tr>
+      <tr><td>تيوبنج</td><td>Tubing</td><td>أنابيب الإنتاج داخل البئر</td></tr>
+      <tr><td>فك</td><td>Jaw</td><td>الجزء اللي بيعض الأنبوب وينزلق على الكامة</td></tr>
+      <tr><td>دية</td><td>Die / Insert</td><td>سطح التلامس المسنّن — بيتغير حسب المادة</td></tr>
+      <tr><td>كامة</td><td>Cam</td><td>سطح مائل بيحوّل العزم لقوة عض (Self-tightening)</td></tr>
+      <tr><td>ترس حلقي</td><td>Ring Gear</td><td>الترس الكبير اللي بيلف الفكوك حول الأنبوب</td></tr>
+      <tr><td>بنيون</td><td>Pinion</td><td>الترس الصغير اللي بيدوّر الترس الحلقي</td></tr>
+      <tr><td>كتف الوصلة</td><td>Shoulder</td><td>نقطة تلامس الوصلة — بداية الشد الحقيقي</td></tr>
+      <tr><td>عزم الربط</td><td>Make-up Torque</td><td>العزم المطلوب لإحكام الوصلة</td></tr>
+      <tr><td>عزم الفك</td><td>Break-out Torque</td><td>العزم اللازم لفك الوصلة (غالبًا أعلى)</td></tr>
+      <tr><td>رسم العزم-اللفات</td><td>Torque-Turn</td><td>منحنى العزم مقابل عدد اللفات للحكم على الربط</td></tr>
+      <tr><td>خلية حمل</td><td>Load Cell</td><td>حساس بيقيس رد الفعل = العزم الحقيقي</td></tr>
+      <tr><td>صمام أمان</td><td>Relief Valve</td><td>يحدد أقصى ضغط = أقصى عزم</td></tr>
+      <tr><td>مقبض أمان</td><td>Dead-man Handle</td><td>لازم يفضل ممسوك — لو سِبتُه الحركة تقف</td></tr>
+      <tr><td>قفل تبادلي</td><td>Interlock</td><td>يمنع التشغيل والبوابة مفتوحة</td></tr>
+      <tr><td>توجيه/إدخال</td><td>Stab</td><td>إدخال سنّ الأنبوب في الوصلة قبل اللف</td></tr>
+      <tr><td>دلو</td><td>Elevator</td><td>أداة تعليق ورفع الأنبوب</td></tr>
+      <tr><td>فرشة/إسفين</td><td>Slips</td><td>تثبيت الأنبوب في طاولة الدوار</td></tr>
+      <tr><td>لحام بارد</td><td>Galling</td><td>تلف الخيط من الاحتكاك والعزم الزائد</td></tr>
+      <tr><td>خيط متقاطع</td><td>Cross-thread</td><td>إدخال الخيط غلط → تلف الوصلة</td></tr>
+      <tr><td>رجوع مفاجئ</td><td>Kickback</td><td>تحرر طاقة الوصلة فجأة عند الفك</td></tr>
+      <tr><td>وحدة قدرة</td><td>HPU</td><td>خزان + مضخة + فلتر + مبرد + صمامات</td></tr>
+      <tr><td>شحم الوصلات</td><td>Dope</td><td>مادة تشحيم الخيط — نوعها وكميتها يؤثران على العزم</td></tr>
+      <tr><td>انجراف</td><td>Drift</td><td>دوران بطيء بدون أمر (تسريب داخلي)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== QUICK CARD ==================== -->
+<section class="module appendix" id="card">
+  <div class="mod-head">
+    <div class="mod-num">★</div>
+    <h2>بطاقة الحائط <span>One-page field card</span></h2>
+  </div>
+  <p class="sub">اطبعها وعلّقها في منطقة العمل.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h4 style="color:#b91c1c">⛔ 6 ممنوعات</h4>
+      <ol>
+        <li>ممنوع تشغيل والبوابة مفتوحة أو الإنترلوك معطّل.</li>
+        <li>ممنوع الوقوف في مسار الدوران/Kickback.</li>
+        <li>ممنوع العض على الوصلة أو الخيط.</li>
+        <li>ممنوع تشغيل بدون Backup محكم.</li>
+        <li>ممنوع رفع ضبط صمام الأمان بدون معايرة.</li>
+        <li>ممنوع فك خرطوم قبل تفريغ الضغط.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4 style="color:#065f46">✅ 6 فحوصات قبل الشيفت</h4>
+      <ol>
+        <li>الديات: سليمة + مقاس صح + نوع صح.</li>
+        <li>البوابة والإنترلوك: قفل سليم.</li>
+        <li>الزيت: مستوى/لون + مفيش تسريب.</li>
+        <li>الخراطيم: سليمة وغير مشدودة.</li>
+        <li>العداد/الحاسب: صفر + معايرة سارية.</li>
+        <li>Dead-man + الإيقاف الطارئ: مُختبرين.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4>🔧 «الكلابة ضعيفة» — 4 خطوات بالترتيب</h4>
+    <ol>
+      <li><b>الديات:</b> تالفة؟ مقاس غلط؟ نوع غلط؟</li>
+      <li><b>الضغط:</b> عداد الضغط عند الحمل + ضبط صمام الأمان.</li>
+      <li><b>الفلتر/الزيت:</b> انسداد أو زيت بارد أو ناقص.</li>
+      <li><b>لو الثلاثة سليمين:</b> تسريب داخلي → اختبار الـ Stall وقرار صيانة.</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <b>تسلسل الطوارئ</b>
+    أوقف الأمر (Dead-man) ← افصل الضغط ← أمّن الحمل/الأنبوب ← أخلِ المنطقة ← بلّغ المشرف ← سجّل الحادث.
+  </div>
+</section>
+
+<!-- ==================== REFERENCES ==================== -->
+<section class="module appendix" id="refs">
+  <div class="mod-head">
+    <div class="mod-num">§</div>
+    <h2>مراجع للتوسّع <span>References</span></h2>
+  </div>
+  <ul>
+    <li><b>API Spec 7K</b> — Drilling and Well Servicing Equipment (يشمل متطلبات كلابات القدرة).</li>
+    <li><b>API RP 7L</b> — Inspection, Maintenance, Repair, Testing of Drilling Equipment.</li>
+    <li><b>API RP 5C1</b> — Care and Use of Casing and Tubing.</li>
+    <li><b>API Spec 5CT</b> — Casing and Tubing Specifications.</li>
+    <li><b>API RP 54</b> — Occupational Safety for Oil and Gas Well Drilling and Servicing.</li>
+    <li><b>كتالوج الشركة المصنّعة</b> — القيم الرسمية للعزم والضغط وقطع الغيار (هو المرجع الأول دائمًا).</li>
+  </ul>
+  <div class="warn">
+    <b>تنبيه</b>
+    الأرقام والشروحات هنا تعليمية. أي عزم ربط، أو ضبط ضغط، أو قرار استبعاد أنبوب — يُؤخذ من مصنّع الوصلة/الأنبوب ومن إجراءات الشركة، وباعتماد المشرف الميداني.
+  </div>
+</section>
+
+<footer class="doc">
+  <p><b>كورس مكثّف — كلابات القدرة (Power Tongs) للكيسنج والتيوبنج</b> · نسخة 1.0 · مادة تدريبية ميدانية.</p>
+  <p>الرسومات التوضيحية من إنتاج هذا المستند (SVG) ومبسّطة لأغراض التعليم — لا تُستخدم كرسومات تنفيذية أو تركيبية.</p>
+</footer>
+
+</main>
+</body>
+</html>
+</body>
+</html>

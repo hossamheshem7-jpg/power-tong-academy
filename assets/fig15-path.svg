@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="مسار التأهيل من المبتدئ إلى المشغل المحترف وفني الصيانة والعمرة في أربع درجات">
+  <rect width="760" height="380" fill="#f8fafc" rx="10"/>
+  <text x="380" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0b4f4a">مسار التأهيل — من المبتدئ إلى المشغّل المحترف</text>
+
+  <!-- الدرجات -->
+  <g>
+    <rect x="588" y="256" width="140" height="74" rx="10" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+    <text x="658" y="280" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b4f4a">1 · مساعد</text>
+    <text x="658" y="298" text-anchor="middle" font-size="10.5" fill="#334155">أسماء القطع + السلامة</text>
+    <text x="658" y="314" text-anchor="middle" font-size="10.5" fill="#334155">20 ساعة</text>
+  </g>
+  <g>
+    <rect x="440" y="196" width="140" height="134" rx="10" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+    <text x="510" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b4f4a">2 · مشغّل تحت إشراف</text>
+    <text x="510" y="242" text-anchor="middle" font-size="10.5" fill="#334155">تجهيز + مراقبة</text>
+    <text x="510" y="258" text-anchor="middle" font-size="10.5" fill="#334155">Make-up بسيط</text>
+    <text x="510" y="280" text-anchor="middle" font-size="10.5" fill="#334155">40 ساعة</text>
+  </g>
+  <g>
+    <rect x="292" y="136" width="140" height="194" rx="10" fill="#14b8a6" stroke="#0b4f4a" stroke-width="2"/>
+    <text x="362" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3 · مشغّل معتمد</text>
+    <text x="362" y="182" text-anchor="middle" font-size="10.5" fill="#e6fffb">تشغيل كامل + عزم</text>
+    <text x="362" y="198" text-anchor="middle" font-size="10.5" fill="#e6fffb">+ تشخيص أعطال</text>
+    <text x="362" y="220" text-anchor="middle" font-size="10.5" fill="#e6fffb">80 ساعة</text>
+  </g>
+  <g>
+    <rect x="144" y="72" width="140" height="258" rx="10" fill="#0b4f4a" stroke="#08312d" stroke-width="2"/>
+    <text x="214" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">4 · فني صيانة وعمرة</text>
+    <text x="214" y="118" text-anchor="middle" font-size="10.5" fill="#cfe4e1">صيانة + عمرة</text>
+    <text x="214" y="134" text-anchor="middle" font-size="10.5" fill="#cfe4e1">+ معايرة + توثيق</text>
+    <text x="214" y="156" text-anchor="middle" font-size="10.5" fill="#fcd34d">120 ساعة</text>
+  </g>
+
+  <!-- خطوات صاعدة -->
+  <g stroke="#f59e0b" stroke-width="3" fill="none">
+    <path d="M588,240 L560,224"/><path d="M440,180 L412,164"/><path d="M292,120 L264,104"/>
+  </g>
+  <g fill="#f59e0b">
+    <path d="M560,224 l-12,-3 l7,-8 z"/><path d="M412,164 l-12,-3 l7,-8 z"/><path d="M264,104 l-12,-3 l7,-8 z"/>
+  </g>
+
+  <!-- بداية -->
+  <g>
+    <rect x="588" y="340" width="140" height="26" rx="8" fill="#ffffff" stroke="#d9e2ec"/>
+    <text x="658" y="357" text-anchor="middle" font-size="11" fill="#556377">البداية: قراءة الكورس</text>
+  </g>
+
+  <!-- سلم -->
+  <text x="380" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b4f4a">كل درجة: اختبار نظري + تقييم عملي + توقيع المشرف</text>
+</svg>

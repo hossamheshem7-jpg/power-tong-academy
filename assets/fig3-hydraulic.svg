@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" role="img" aria-label="مخطط مبسط لدائرة القدرة الهيدروليكية من الخزان حتى المحرك والرجوع">
+      <defs>
+        <marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+        </marker>
+        <marker id="blu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+
+      <!-- دائرة عزم منفصلة -->
+      <rect x="30" y="30" width="300" height="86" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="180" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">حاسب العزم + خلية حمل</text>
+      <text x="180" y="86" text-anchor="middle" font-size="12.5" fill="#92400e">يقيس العزم الحقيقي (مستقل عن الضغط)</text>
+      <text x="180" y="104" text-anchor="middle" font-size="11.5" fill="#a16207">Load Cell → Torque Computer</text>
+      <line x1="105" y1="116" x2="105" y2="196" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+
+      <!-- صناديق -->
+      <g font-family="Segoe UI,Tahoma,sans-serif">
+        <!-- المحرك -->
+        <rect x="30" y="200" width="140" height="96" rx="12" fill="#0f766e" stroke="#0b4f4a" stroke-width="2"/>
+        <text x="100" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">محرك هيدروليكي</text>
+        <text x="100" y="260" text-anchor="middle" font-size="12" fill="#ccfbf1">يحوّل الضغط ← عزم</text>
+        <circle cx="100" cy="278" r="8" fill="none" stroke="#fbbf24" stroke-width="3"/>
+
+        <!-- الصمام الاتجاهي -->
+        <rect x="195" y="200" width="140" height="96" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+        <text x="265" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">صمام اتجاهي</text>
+        <text x="265" y="260" text-anchor="middle" font-size="12" fill="#475569">4/3 — أمام / خلف / محايد</text>
+
+        <!-- صمام الأمان -->
+        <rect x="360" y="200" width="140" height="96" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="430" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#991b1b">صمام أمان</text>
+        <text x="430" y="260" text-anchor="middle" font-size="12" fill="#991b1b">يحدد أقصى ضغط = أقصى عزم</text>
+
+        <!-- المضخة -->
+        <rect x="525" y="200" width="140" height="96" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+        <text x="595" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">مضخة</text>
+        <text x="595" y="260" text-anchor="middle" font-size="12" fill="#475569">تصرف + ضغط</text>
+
+        <!-- الخزان -->
+        <rect x="690" y="200" width="140" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="760" y="238" text-anchor="middle" font-size="14.5" font-weight="800" fill="#075985">خزان الزيت</text>
+        <text x="760" y="260" text-anchor="middle" font-size="12" fill="#075985">سحب + رجوع</text>
+        <line x1="706" y1="278" x2="814" y2="278" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 4"/>
+      </g>
+
+      <!-- خطوط الضغط (أحمر) -->
+      <g stroke="#dc2626" stroke-width="4" fill="none">
+        <line x1="688" y1="248" x2="668" y2="248" marker-end="url(#red)"/>
+        <line x1="523" y1="248" x2="503" y2="248" marker-end="url(#red)"/>
+        <line x1="358" y1="248" x2="338" y2="248" marker-end="url(#red)"/>
+        <line x1="193" y1="248" x2="173" y2="248" marker-end="url(#red)"/>
+      </g>
+      <text x="710" y="182" font-size="12.5" font-weight="700" fill="#dc2626">ضغط عالي</text>
+
+      <!-- خط الرجوع (أزرق) -->
+      <g stroke="#2563eb" stroke-width="4" fill="none">
+        <path d="M100,296 L100,400 L760,400 L760,298" marker-end="url(#blu)"/>
+      </g>
+      <text x="430" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">رجوع الزيت</text>
+      <rect x="404" y="404" width="76" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="442" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">مبرد</text>
+      <g stroke="#2563eb" stroke-width="2" fill="none">
+        <line x1="620" y1="404" x2="644" y2="404"/><line x1="620" y1="414" x2="644" y2="414"/>
+        <line x1="620" y1="424" x2="644" y2="424"/><line x1="620" y1="434" x2="644" y2="434"/>
+      </g>
+
+      <!-- عداد الضغط -->
+      <circle cx="300" cy="152" r="22" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+      <line x1="300" y1="152" x2="311" y2="139" stroke="#dc2626" stroke-width="2.5"/>
+      <line x1="300" y1="174" x2="300" y2="200" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="330" y="150" font-size="12.5" font-weight="700" fill="#0f172a">عداد ضغط</text>
+
+      <!-- أرقام -->
+      <g font-family="Segoe UI,Tahoma,sans-serif" font-size="13" font-weight="800">
+        <circle cx="48" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="48" y="223" text-anchor="middle" fill="#1f2937">5</text>
+        <circle cx="213" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="213" y="223" text-anchor="middle" fill="#1f2937">4</text>
+        <circle cx="378" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="378" y="223" text-anchor="middle" fill="#1f2937">3</text>
+        <circle cx="543" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="543" y="223" text-anchor="middle" fill="#1f2937">2</text>
+        <circle cx="708" cy="218" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="708" y="223" text-anchor="middle" fill="#1f2937">1</text>
+      </g>
+    </svg>

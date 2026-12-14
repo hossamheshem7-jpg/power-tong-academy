@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العمرة الكاملة — أكاديمية البورتونج</title>
+<meta name="description" content="دليل العمرة (Overhaul) خطوة بخطوة: التحضير، الأدوات، الرسم المفكك، الفك والفحص والتجميع والضبط، الاختبار بعد العمرة، والتوثيق.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 34a12 12 0 1 0 12-12' fill='none' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PT</span>
+      <span class="brand-text"><b>أكاديمية البورتونج</b><small>POWER TONG ACADEMY</small></span>
+    </a>
+    <button class="navtoggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="fundamentals.html">الأساسيات</a>
+      <a href="operations.html">التشغيل</a>
+      <a href="troubleshooting.html">الأعطال</a>
+      <a href="maintenance.html">الصيانة</a>
+      <a href="overhaul.html">العمرة</a>
+      <a href="equipment.html">المعدات</a>
+      <a href="safety.html">السلامة</a>
+      <a href="path.html">التأهيل</a>
+      <a href="quiz.html">الاختبار</a>
+      <a href="sources.html">المصادر</a>
+      <a class="cta" href="power-tong-course.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="phero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">الرئيسية</a> / الوحدة 5</div>
+      <span class="badge">الوحدة 05</span>
+      <h1>العمرة الكاملة (Overhaul)</h1>
+      <p>من «الكلابة بقت ضعيفة» لحد «رجعت زي الجديدة»: فك، فحص، تغيير، تجميع، ضبط، واختبار — بالترتيب الصح.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="danger">
+        <b>قبل أي مسمار</b>
+        العمرة شغل متخصص. متبدأهاش غير لو: اتدربت على موديل مشابه، معاك دليل الموديل، عندك أدوات
+        ومكان مناسبين، وفيه مشرف/فني مسؤول. الغلط في التجميع أو شد المسامير = عزم غلط أو فشل ميكانيكي.
+      </div>
+
+      <h2>5.1 التحضير <span>قبل فك أول مسمار</span></h2>
+      <div class="grid g2">
+        <div class="card">
+          <h4>لازم يكون متاح</h4>
+          <ul style="margin-bottom:0">
+            <li>دليل الموديل + قائمة القطع + جداول عزم شد المسامير.</li>
+            <li>رافعة/ونش مناسب + حبال/صلائب سليمة.</li>
+            <li>أدوات عزم (Torque Wrench) مُعايرة.</li>
+            <li>مكان نضيف، أرض مستوية، وإضاءة كافية.</li>
+            <li>سجل/كاميرا لتوثيق الترتيب.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>لازم يكون ممنوع</h4>
+          <ul style="margin-bottom:0">
+            <li>فك أي خرطوم قبل عزل الضغط وتفريغ الخطوط.</li>
+            <li>فك لوحة القاع من علبة التروس (في موديلات TEDA).</li>
+            <li>تسخين/طرق على أعمدة أو تروس بالشاكوش العادي.</li>
+            <li>خلط مسامير بأطوال/درجات مختلفة.</li>
+            <li>تجميع «بالتجربة» بدون جدول عزم.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="exploded" style="margin-top:32px">5.2 الرسم المفكك <span>اعرف ترتيب الطبقات</span></h2>
+      <figure>
+        <img src="assets/fig12-exploded.svg" alt="رسم مفكك لمكونات كلابة القدرة من أعلى لأسفل: الغطاء العلوي، المحرك والصمام، الترس الحلقي، الكارت والفكوك، جسم الكلابة، ولوحة القاع" loading="lazy">
+        <figcaption><b>رسم 6 —</b> ترتيب الطبقات من أعلى لأسفل. اتجاه الفك والتركيب من أعلى، ولوحة القاع لا تُفك.</figcaption>
+      </figure>
+
+      <h2 id="steps" style="margin-top:32px">5.3 خطوات العمرة <span>8 مراحل</span></h2>
+      <figure>
+        <img src="assets/fig13-overhaul.svg" alt="مخطط سير عمل العمرة في ثماني خطوات من العزل حتى الاختبار والتوثيق" loading="lazy">
+        <figcaption><b>رسم 7 —</b> مسار العمرة: عزل ← غطاء ← محرك/صمام ← بوابات ← ترس/كارت ← فحص ← تجميع ← اختبار.</figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li><b>العزل والتنظيف:</b> افصل الكهرباء/الوحدة، فرّغ الضغط، اقفل منافذ الزيت، ونظّف الكلابة من الشحم والرايش قبل الفك.</li>
+        <li><b>الغطاء العلوي:</b> فك مسامير الغطاء بالترتيب المتقاطع (Cross Pattern)، وارفع الغطاء بمحاذاة رأسية بدون «لفّ».</li>
+        <li><b>المحرك والصمام:</b> فك 4 مسامير لكل منهما (حسب الموديل)، وارفع المجموعة بحرص — وشوف حالة الوصلات والسيلات.</li>
+        <li><b>البوابات:</b> فك مسامير تثبيت البوابة، ثم أزل صواميل عمود الرولر، واطرق العمود بمادة طرية (براس) — ممنوع شاكوش حديد.</li>
+        <li><b>الترس والكارت:</b> ارفع الترس الحلقي، ثم الكارت مع الفكوك. رقّم كل فك ومكانه قبل الفك.</li>
+        <li><b>الفحص:</b> قيّم التآكل والشروخ والـ Galling في: أسنان الترس، الكامات، الفكوك، الديات، الرولر، السيلات، والمسامير.</li>
+        <li><b>التجميع والضبط:</b> تركيب عكسي بقطع جديدة عند اللزوم، عزم المسامير حسب الجدول، ضبط شريط الفرامل وخلوص البوابة.</li>
+        <li><b>الاختبار والتوثيق:</b> لفّة بدون حمل، اختبار ضغط/تسريب، اختبار وظائف (Dead-man/إنترلوك)، معايرة العزم، وسجل كامل.</li>
+      </ol>
+
+      <h2 style="margin-top:32px">5.4 نقاط الفحص <span>إيه اللي بيتغير وإيه اللي بيتصلّح</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>المكوّن</th><th>علامات الرفض</th><th>القرار</th></tr></thead>
+          <tbody>
+            <tr><td><b>أسنان الترس الحلقي/البنيون</b></td><td>كسر سن، تآكل حاد، «خطف» في الأسنان</td><td>استبدال — ممنوع اللحام أو التجليخ الميداني</td></tr>
+            <tr><td><b>الفكوك والكامات</b></td><td>تآكل سطح الكامة، شرخ، عدم حركة ناعمة</td><td>استبدال الفك/الكامة، وتشحيم الأسطح</td></tr>
+            <tr><td><b>الديات</b></td><td>سن مكسور/مصقول، مقاس غلط</td><td>استبدال بطقم مطابق للقطر والمادة</td></tr>
+            <tr><td><b>رولر الفك</b></td><td>خشونة/احتكاك/توقف</td><td>تنظيف وتشحيم أو استبدال</td></tr>
+            <tr><td><b>شريط الفرامل</b></td><td>تآكل/تمدد/زيت عليه</td><td>ضبط، أو استبدال لو فقد الاحتكاك</td></tr>
+            <tr><td><b>السيلات والخراطيم</b></td><td>تشقق، انتفاخ، رشح</td><td>استبدال دائمًا عند العمرة</td></tr>
+            <tr><td><b>البوابة والإنترلوك</b></td><td>خلوص زائد، لاتش مرتخي، حساس لا يعمل</td><td>ضبط/استبدال — وممنوع تعطيله</td></tr>
+            <tr><td><b>المسامير</b></td><td>استطالة، تلف الخيط، صدأ</td><td>استبدال — مش «تنضيف سن»</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:32px">5.5 التجميع والضبط</h2>
+      <ul>
+        <li><b>عزم المسامير:</b> بالترتيب المتقاطع وبقيمة الجدول — مش «بالإحساس».</li>
+        <li><b>شريط الفرامل:</b> اضبطه بحيث الكارت يلف مع الترس ويعض — مع مراجعة دليل الموديل.</li>
+        <li><b>خلوص البوابة:</b> اضبطه بحيث تقفل بسلاسة بدون «لعب» — الخلوص الكبير بيضر الكلابة.</li>
+        <li><b>التعليق:</b> بعد التجميع، تأكد إن الكلابة مستوية (Leveled) قبل أي تشغيل.</li>
+        <li><b>التشحيم:</b> شحّم كل نقاط الشحم، وأعد تشحيم الأسطح بعد أول لفّة.</li>
+      </ul>
+
+      <h2 style="margin-top:32px">5.6 الاختبار بعد العمرة <span>قبل ما تنزل الميدان</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>الاختبار</th><th>إزاي</th><th>النتيجة المقبولة</th></tr></thead>
+          <tbody>
+            <tr><td>لفّة بدون حمل</td><td>تشغيل في كل المدىات بدون أنبوب</td><td>دوران ناعم، مفيش صوت طقطقة أو سخونة</td></tr>
+            <tr><td>التسريب</td><td>ضغط تشغيل كامل لمدة كافية</td><td>مفيش رشح من أي وصلة/سيل</td></tr>
+            <tr><td>الإنترلوك</td><td>محاولة تشغيل والبوابة مفتوحة</td><td>لا حركة نهائيًا</td></tr>
+            <tr><td>Dead-man</td><td>إفلات المقبض أثناء الدوران</td><td>توقف فوري</td></tr>
+            <tr><td>العزم</td><td>معايرة/تحقق بخلية حمل</td><td>قراءة مطابقة لشهادة المعايرة</td></tr>
+            <tr><td>العض</td><td>تجربة على قطعة أنبوب مطابقة</td><td>علامات منتظمة، بدون انزلاق أو انبعاج</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:32px">5.7 التوثيق <span>بطاقة العمرة</span></h2>
+      <div class="card">
+        <ul style="list-style:none; padding:0; margin:0">
+          <li>☐ رقم الكلابة والموديل والسيريال</li>
+          <li>☐ تاريخ العمرة + اسم الفني + المشرف</li>
+          <li>☐ القطع اللي اتغيرت وأرقامها</li>
+          <li>☐ قراءات الضغط والعزم قبل/بعد</li>
+          <li>☐ نتيجة اختبار التسريب والإنترلوك</li>
+          <li>☐ شهادة المعايرة + تاريخ الانتهاء</li>
+          <li>☐ ملاحظات/أعطال متكررة تحتاج متابعة</li>
+        </ul>
+      </div>
+
+      <div class="ok">
+        <b>خلاصة الوحدة</b>
+        العمرة مش «فك وتركيب»: هي <b>فحص منظم + قرار استبدال + عزم شد + اختبار موثّق</b>.
+        والقاعدة الذهبية: من أعلى، وبالدليل، وبعد العزل.
+      </div>
+
+      <div class="grid g2" style="margin-top:22px">
+        <a class="btn btn-ghost" href="maintenance.html">→ الوحدة السابقة: الصيانة</a>
+        <a class="btn btn-teal" style="justify-content:center" href="equipment.html">الوحدة التالية: المعدات ←</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div style="flex:1 1 280px">
+      <b>أكاديمية البورتونج</b>
+      <p style="margin:6px 0 0">كورس عربي مكثّف عن كلابات القدرة الهيدروليكية للكيسنج والتيوبنج.</p>
+      <p style="margin:6px 0 0"><small>© <span data-year>2026</span> — محتوى تعليمي قابل للتحديث.</small></p>
+    </div>
+    <div style="flex:0 1 220px">
+      <b>روابط</b>
+      <ul>
+        <li><a href="troubleshooting.html">جدول الأعطال</a></li>
+        <li><a href="equipment.html">المعدات والمصنّعون</a></li>
+        <li><a href="quiz.html">الاختبار</a></li>
+        <li><a href="sources.html">المصادر والمراجع</a></li>
+      </ul>
+    </div>
+    <div style="flex:1 1 260px">
+      <b>تنبيه</b>
+      <p style="margin:6px 0 0"><small>الأرقام تعليمية. العزم وضبط الصمام من مصنّع الوصلة وإجراءات الشركة. الرسومات تخطيطية.</small></p>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" aria-label="أعلى الصفحة">↑</button>
+<script src="js/app.js"></script>
+</body>
+</html>

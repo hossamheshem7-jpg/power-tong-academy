@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 720" role="img" aria-label="رسم جانبي مبسط لكلابة قدرة معلقة على أنبوب كيسنج مع كلابة تثبيت وذراع عزم">
+      <defs>
+        <pattern id="h1" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="2.2"/>
+        </pattern>
+        <linearGradient id="pipeG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8fa0b5"/><stop offset=".42" stop-color="#eef2f7"/><stop offset="1" stop-color="#7d8da3"/>
+        </linearGradient>
+        <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#137a71"/><stop offset="1" stop-color="#0a4744"/>
+        </linearGradient>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+
+      <!-- الأرضية -->
+      <rect x="0" y="664" width="920" height="56" fill="url(#h1)"/>
+      <line x1="0" y1="664" x2="920" y2="664" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- طاولة الدوار + الفرشة -->
+      <rect x="318" y="606" width="304" height="30" rx="5" fill="#475569"/>
+      <rect x="330" y="611" width="280" height="7" rx="3" fill="#334155"/>
+      <polygon points="444,552 410,606 436,606 449,574" fill="#64748b"/>
+      <polygon points="480,552 514,606 488,606 475,574" fill="#64748b"/>
+
+      <!-- الأنبوب -->
+      <rect x="444" y="250" width="36" height="360" fill="url(#pipeG)" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="436" y="224" width="52" height="27" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+      <rect x="444" y="104" width="36" height="120" fill="url(#pipeG)" stroke="#64748b" stroke-width="1.5"/>
+      <polygon points="444,210 480,210 474,224 450,224" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+      <g stroke="#64748b" stroke-width="1">
+        <line x1="444" y1="214" x2="480" y2="214"/>
+        <line x1="445" y1="218" x2="479" y2="218"/>
+      </g>
+
+      <!-- الدلو -->
+      <rect x="396" y="50" width="132" height="38" rx="9" fill="#0f766e" stroke="#0b4f4a" stroke-width="2"/>
+      <line x1="420" y1="88" x2="434" y2="110" stroke="#0f766e" stroke-width="7"/>
+      <line x1="504" y1="88" x2="490" y2="110" stroke="#0f766e" stroke-width="7"/>
+      <line x1="462" y1="50" x2="462" y2="20" stroke="#0f766e" stroke-width="6"/>
+      <circle cx="462" cy="14" r="9" fill="none" stroke="#475569" stroke-width="3"/>
+
+      <!-- كلابة القدرة -->
+      <rect x="318" y="276" width="244" height="96" rx="16" fill="url(#bodyG)" stroke="#08302e" stroke-width="2"/>
+      <rect x="330" y="290" width="220" height="68" rx="10" fill="#0d5f59" stroke="#0a3f3b"/>
+      <rect x="424" y="300" width="18" height="46" rx="3" fill="#94a3b8" stroke="#475569"/>
+      <rect x="482" y="300" width="18" height="46" rx="3" fill="#94a3b8" stroke="#475569"/>
+      <!-- البوابة -->
+      <rect x="264" y="282" width="54" height="84" rx="10" fill="#12806f" stroke="#0a4f45" stroke-width="2"/>
+      <circle cx="318" cy="294" r="5.5" fill="#e2e8f0"/>
+      <circle cx="318" cy="354" r="5.5" fill="#e2e8f0"/>
+      <rect x="273" y="316" width="14" height="16" rx="3" fill="#f59e0b"/>
+      <!-- صندوق التروس والمحرك -->
+      <rect x="562" y="282" width="60" height="84" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <rect x="622" y="292" width="62" height="64" rx="8" fill="#0e7490" stroke="#155e75" stroke-width="2"/>
+      <rect x="684" y="308" width="10" height="32" rx="2" fill="#155e75"/>
+      <!-- مقبض التحكم -->
+      <rect x="636" y="366" width="64" height="18" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+      <g stroke="#7c2d12" stroke-width="1.5">
+        <line x1="648" y1="370" x2="648" y2="380"/><line x1="658" y1="370" x2="658" y2="380"/>
+        <line x1="668" y1="370" x2="668" y2="380"/><line x1="678" y1="370" x2="678" y2="380"/>
+      </g>
+      <!-- الخراطيم -->
+      <path d="M700,384 C760,420 800,450 916,452" fill="none" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
+      <path d="M700,390 C770,432 820,472 916,486" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- ذراع العزم + خلية الحمل -->
+      <rect x="500" y="254" width="274" height="16" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+      <rect x="774" y="242" width="46" height="46" rx="7" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+      <circle cx="797" cy="265" r="5" fill="#b45309"/>
+      <line x1="797" y1="242" x2="797" y2="68" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+      <rect x="777" y="58" width="40" height="10" rx="2" fill="#94a3b8"/>
+
+      <!-- التعليق والموازنة -->
+      <line x1="536" y1="276" x2="812" y2="96" stroke="#475569" stroke-width="2"/>
+      <circle cx="826" cy="96" r="15" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+      <line x1="826" y1="111" x2="826" y2="148" stroke="#475569" stroke-width="2"/>
+      <rect x="806" y="148" width="40" height="64" rx="6" fill="#94a3b8" stroke="#64748b" stroke-width="1.5"/>
+      <g stroke="#64748b" stroke-width="1.5">
+        <line x1="812" y1="156" x2="840" y2="172"/><line x1="812" y1="172" x2="840" y2="188"/>
+        <line x1="812" y1="188" x2="840" y2="204"/>
+      </g>
+
+      <!-- كلابة التثبيت -->
+      <rect x="352" y="392" width="196" height="72" rx="14" fill="#0b4f4a" stroke="#08302e" stroke-width="2"/>
+      <rect x="430" y="402" width="64" height="52" rx="6" fill="#334155"/>
+      <rect x="548" y="420" width="58" height="12" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+
+      <!-- عنوان فرعي -->
+      <text x="792" y="520" font-size="13.5" font-weight="700" fill="#b91c1c">إلى وحدة القدرة (HPU)</text>
+      <text x="196" y="470" font-size="13.5" font-weight="700" fill="#475569">رد فعل (Torque Reaction)</text>
+      <line x1="300" y1="476" x2="360" y2="452" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+      <!-- سهم الدوران -->
+      <path d="M 500,532 A 38,38 0 0 1 424,532" fill="none" stroke="#f59e0b" stroke-width="5" marker-end="url(#ar)"/>
+
+      <!-- أرقام -->
+      <g class="bdg">
+        <circle cx="520" cy="16" r="16"/><circle cx="368" cy="70" r="16"/><circle cx="238" cy="300" r="16"/>
+        <circle cx="392" cy="258" r="16"/><circle cx="652" cy="272" r="16"/><circle cx="714" cy="376" r="16"/>
+        <circle cx="372" cy="430" r="16"/><circle cx="846" cy="266" r="16"/><circle cx="516" cy="566" r="16"/>
+        <circle cx="612" cy="624" r="16"/><circle cx="706" cy="240" r="16"/><circle cx="862" cy="196" r="16"/>
+      </g>
+      <g class="bt">
+        <text x="520" y="22">1</text><text x="368" y="76">2</text><text x="238" y="306">3</text>
+        <text x="392" y="264">4</text><text x="652" y="278">5</text><text x="714" y="382">6</text>
+        <text x="372" y="436">7</text><text x="846" y="272">8</text><text x="516" y="572">9</text>
+        <text x="612" y="630">10</text><text x="706" y="246">11</text><text x="862" y="202">12</text>
+      </g>
+    </svg>

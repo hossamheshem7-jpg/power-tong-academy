@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأساسيات والأنواع — أكاديمية البورتونج</title>
+<meta name="description" content="ما هي كلابة القدرة، أنواعها (ميكانيكية/هيدروليكية/هوائية، كيسنج/تيوبنج/CRT)، تشريح 12 مكوّنًا بالرسم، وميكانيكا الفكوك والكامات والديات.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 34a12 12 0 1 0 12-12' fill='none' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PT</span>
+      <span class="brand-text"><b>أكاديمية البورتونج</b><small>POWER TONG ACADEMY</small></span>
+    </a>
+    <button class="navtoggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="fundamentals.html">الأساسيات</a>
+      <a href="operations.html">التشغيل</a>
+      <a href="troubleshooting.html">الأعطال</a>
+      <a href="maintenance.html">الصيانة</a>
+      <a href="overhaul.html">العمرة</a>
+      <a href="equipment.html">المعدات</a>
+      <a href="safety.html">السلامة</a>
+      <a href="path.html">التأهيل</a>
+      <a href="quiz.html">الاختبار</a>
+      <a href="sources.html">المصادر</a>
+      <a class="cta" href="power-tong-course.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="phero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">الرئيسية</a> / الوحدة 1</div>
+      <span class="badge">الوحدة 01</span>
+      <h1>الأساسيات والأنواع</h1>
+      <p>من «إيه دي الحديدة اللي بتلف الأنبوب؟» لحد اختيار الدية الصح — الفكرة كاملة قبل أي تشغيل.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+
+      <h2>1.1 يعني إيه «كلابة قدرة»؟</h2>
+      <p>
+        كلابة القدرة (Power Tong) أداة ميكانيكية/هيدروليكية بتلفّ وتفكّ وصلات الأنابيب
+        (Casing / Tubing / Drill Pipe) بعزم مدروس بدل الكلابة اليدوية.
+        بتشتغل بفكوك (Jaws) بتعضّ جسم الأنبوب، وبتدير الوصلة العلوية (Pin) جوه الوصلة السفلية
+        (Box / Coupling) لحد ما تلمس الكتف (Shoulder) وتوصل للعزم المطلوب.
+      </p>
+
+      <div class="note">
+        <b>الفرق الأساسي عن الكلابة اليدوية</b>
+        اليدوية تعتمد على قوة المشغّل وإحساسه، والهيدروليكية تعتمد على
+        <b>ضغط الزيت + ترس تخفيض + عدّاد/حاسب عزم</b>.
+        النتيجة: عزم متكرر (Repeatable) وأمان أعلى ووقت أقل — بشرط إنها مضبوطة ومصانة.
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h4>✅ المزايا</h4>
+          <ul>
+            <li>عزم دقيق ومتكرر → وصلة سليمة بدون تسريب.</li>
+            <li>سرعة ربط أعلى بمرات من اليدوي.</li>
+            <li>تقليل إجهاد المشغّل وإصابات اليد.</li>
+            <li>تسجيل العزم (Torque–Turn) ودليل جودة للعميل.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⛔ الحدود والقيود</h4>
+          <ul>
+            <li>مش بتعمل Stab — التوجيه مسؤولية المشغّل/الدلو.</li>
+            <li>لازم كلابة تثبيت (Backup) لعمل رد فعل.</li>
+            <li>لو العض غلط → خدوش أو انبعاج للماسورة.</li>
+            <li>لو العزم غلط → تسريب أو فكّ الوصلة تحت الحمل.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 style="margin-top:34px">1.2 الأنواع — باختصار مفيد</h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>النوع</th><th>مصدر الطاقة</th><th>الاستخدام الغالب</th><th>ملاحظات مهمة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>كلابة ميكانيكية</b><br><small>Mechanical Tong</small></td>
+              <td>كاتينة من الـ Drawworks أو محرك كهربي + صندوق تروس</td>
+              <td>حفر قديم، ورش، أعمال خفيفة</td>
+              <td>عزم محدود، ضبط العزم أصعب، تحتاج فرامل/كاتينة. نادرة في التشغيل الحديث.</td>
+            </tr>
+            <tr>
+              <td><b>كلابة هيدروليكية</b><br><small>Hydraulic Tong</small></td>
+              <td>وحدة قدرة هيدروليكية (HPU): مضخة + خزان + صمامات</td>
+              <td>الأكثر شيوعًا للكيسنج والتيوبنج</td>
+              <td>العزم يتحدد بالضغط + مدى التروس. عليها عدّاد ضغط و/أو حاسب عزم.</td>
+            </tr>
+            <tr>
+              <td><b>كلابة هوائية</b><br><small>Air Tong</small></td>
+              <td>هواء مضغوط</td>
+              <td>تيوبنج خفيف وأعمال صيانة</td>
+              <td>خفيفة ورخيصة، عزم منخفض، حساسة لرطوبة الهواء.</td>
+            </tr>
+            <tr>
+              <td><b>كلابة كيسنج</b><br><small>Casing Tong</small></td>
+              <td>هيدروليك</td>
+              <td>أقطار كبيرة <span class="frac">4½″ → 20″+</span></td>
+              <td>معلّقة بواير/موازن، عزم عالي، فكوك كبيرة، غالبًا مع Backup منفصل.</td>
+            </tr>
+            <tr>
+              <td><b>كلابة تيوبنج</b><br><small>Tubing Tong</small></td>
+              <td>هيدروليك</td>
+              <td><span class="frac">1.05″ → 4½″</span></td>
+              <td>أخف، أحيانًا Backup مدمج، ديات ناعمة لعدم خدش الـ Chrome.</td>
+            </tr>
+            <tr>
+              <td><b>أداة إنزال كيسنج</b><br><small>Casing Running Tool (CRT)</small></td>
+              <td>هيدروليك/ميكانيك</td>
+              <td>إنزال كيسنج طويل بسرعة وأمان</td>
+              <td>بتشيل الوزن + بتلف + بتسجّل العزم، بديل متكامل للمنظومة التقليدية.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="assets/fig6-types.svg" alt="مقارنة بين كلابة الكيسنج وكلابة التيوبنج وأداة إنزال الكيسنج CRT" loading="lazy">
+        <figcaption><b>رسم 6 —</b> الفروق الأساسية بين كلابة الكيسنج وكلابة التيوبنج وأداة CRT: القطر، العزم، وطريقة التعليق.</figcaption>
+      </figure>
+
+      <h2 style="margin-top:28px">1.3 كيسنج ولا تيوبنج؟ — فروق عملية</h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>العامل</th><th>كلابة الكيسنج</th><th>كلابة التيوبنج</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>القطر</td><td>كبير (<span class="frac">4½″ – 20″+</span>)</td><td>صغير (<span class="frac">1.05″ – 4½″</span>)</td></tr>
+            <tr><td>العزم</td><td>عالي جدًا (آلاف الـ ft-lb)</td><td>متوسط إلى منخفض</td></tr>
+            <tr><td>التعليق</td><td>واير + موازن/هواء، ثقيلة</td><td>أخف، غالبًا على Hook مباشرة</td></tr>
+            <tr><td>الفكوك</td><td>ديات عريضة، ضغط عض عالي</td><td>ديات أضيق وناعمة</td></tr>
+            <tr><td>الخطر الأول</td><td><b>انبعاج/سحق</b> الماسورة الرقيقة</td><td><b>خدش الطلاء</b> (Chrome/Plastic)</td></tr>
+            <tr><td>رد الفعل</td><td>Backup منفصل + ذراع عزم</td><td>Backup مدمج أو منفصل صغير</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="danger">
+        <b>ممنوع في الشغل</b>
+        تستخدم كلابة تيوبنج على كيسنج أو العكس «بس لأنها موجودة». اختلاف المقاس والقدرة والديات
+        معناه عزم غلط + تلف أنبوب + خطر على الفريق.
+      </div>
+
+      <h2 id="anatomy" style="margin-top:34px">1.4 تشريح الكلابة <span>12 مكوّنًا — إيه وظيفة كل واحد؟</span></h2>
+      <p>
+        الرسم ده عرض جانبي مبسّط للمنظومة كاملة على أنبوب كيسنج. الأرقام مربوطة بجدول المكوّنات —
+        حاول تغطي الجدول وتسمّي كل رقم بنفسك.
+      </p>
+
+      <figure>
+        <img src="assets/fig1-anatomy.svg" alt="رسم جانبي مبسّط لكلابة قدرة معلقة على أنبوب كيسنج مع كلابة تثبيت وذراع عزم" loading="lazy">
+        <figcaption><b>رسم 1 —</b> المنظومة كاملة: كلابة القدرة فوق، كلابة التثبيت (Backup) تحت، وذراع العزم بيقيس رد الفعل.</figcaption>
+      </figure>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>المكوّنات ووظيفة كل واحد</caption>
+          <thead>
+            <tr><th>المكوّن</th><th>وظيفته</th><th>لو بوظ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>الترس الحلقي + البنيون</b><br><small>Ring Gear / Pinion</small></td><td>ينقل دوران المحرك للفكوك حول الأنبوب</td><td>صوت طقطقة، دوران متقطع، تآكل أسنان</td></tr>
+            <tr><td><b>الفكوك والكامات</b><br><small>Jaws &amp; Cams</small></td><td>تعض الأنبوب؛ الكامة تحوّل العزم لقوة عض (Self-tightening)</td><td>انزلاق، خدوش، عدم قدرة على العزم الكامل</td></tr>
+            <tr><td><b>الديات</b><br><small>Dies / Inserts</small></td><td>سطح التلامس المسنّن — بيتغير حسب مادة الأنبوب</td><td>علامات عميقة، تلف الأنبوب، انزلاق</td></tr>
+            <tr><td><b>البوابة وقفل الأمان</b><br><small>Door &amp; Interlock</small></td><td>تحصر الأنبوب وتمنع فتح الكلابة أثناء الدوران</td><td>خطر بالغ — الكلابة ممكن تفتح والعزم شغال</td></tr>
+            <tr><td><b>المحرك الهيدروليكي</b><br><small>Hydraulic Motor</small></td><td>يحوّل ضغط الزيت لعزم دوران</td><td>فقد قدرة، سخونة، تسريب داخلي</td></tr>
+            <tr><td><b>صندوق التروس / مدى السرعات</b><br><small>Gear Box / Range</small></td><td>يضاعف العزم ويحدد السرعة (High / Low)</td><td>اختيار مدى غلط = عزم غلط أو بطء شديد</td></tr>
+            <tr><td><b>صمام الأمان</b><br><small>Relief Valve</small></td><td>يحدّ أقصى ضغط = أقصى عزم — خط الحماية الأول</td><td>ضبط عالي = عزم زائد وتلف؛ منخفض = عزم ناقص</td></tr>
+            <tr><td><b>ذراع العزم + خلية الحمل</b><br><small>Torque Arm + Load Cell</small></td><td>يقيس رد الفعل = العزم الحقيقي على الوصلة</td><td>قراءة غلط، ذراع مرتخي، كابل مقطوع</td></tr>
+            <tr><td><b>كلابة التثبيت</b><br><small>Backup Tong</small></td><td>تمسك الجزء السفلي وتمنع لفّه مع الكلابة</td><td>لف الأنبوب، فكّ الوصلة تحت الحمل، إصابات</td></tr>
+            <tr><td><b>وحدة القدرة</b><br><small>HPU</small></td><td>خزان + مضخة + فلتر + مبرد + صمامات</td><td>أصل معظم أعطال «ضعف القدرة»</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <b>ملاحظة على الرسم</b>
+        في الواقع ذراع العزم بيتثبت في نقطة ثابتة (Derrick Leg أو واير رد فعل)، وكلابة التثبيت ليها
+        ذراع/سلسلة رد فعل مستقلة. الرسم مبسّط عمدًا لإظهار مسار العزم:
+        <b>محرك → تروس → فكوك → أنبوب → رد فعل على الذراع</b>.
+      </div>
+
+      <h2 id="jaws" style="margin-top:34px">1.5 الفكوك والكامات والديات <span>إزاي الكلابة بتعضّ من غير ما تسحق؟</span></h2>
+      <p>
+        الكلابة مش بتعض بقوة ثابتة من سلندر. الفك راكب على <b>سطح مائل (Cam)</b> جوه الترس الحلقي.
+        أول ما الترس يلف ويبدأ يقاوم الأنبوب، الفك بينزلق على الميل ويندفع ناحية الأنبوب —
+        يعني <b>كل ما العزم يزيد، قوة العض تزيد</b>. ده اللي بيخلي الكلابة تمسك بدون ما تحتاج
+        ضغط هيدروليك عالي للعض.
+      </p>
+
+      <figure>
+        <img src="assets/fig2-jaws.svg" alt="مقطع أفقي يوضح الفكوك والكامات والديات وهي تعض الأنبوب داخل الترس الحلقي" loading="lazy">
+        <figcaption><b>رسم 2 —</b> مقطع أفقي: 3 فكوك على كامات داخل الترس الحلقي. الشرائط المسنّنة = <b>الديات</b>، السهم الأحمر = قوة العض، والبرتقالي = اتجاه الدوران.</figcaption>
+      </figure>
+
+      <div class="grid g2">
+        <div class="note">
+          <b>النتيجة الحلوة</b>
+          عض قوي مع عزم عالي، وفك سهل أول ما الدوران يتوقف ويرجع.
+        </div>
+        <div class="danger">
+          <b>النتيجة الوحشة</b>
+          نفس الميكانيكا دي هي سبب <b>سحق الأنابيب الرقيقة</b> لو الديات غلط أو العزم زاد عن المسموح.
+        </div>
+      </div>
+
+      <h3>إزاي تختار الدية (Dies)؟</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>نوع الدية / مادتها</th><th>تُستخدم مع</th><th>ملاحظة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>فولاذ مسنّن خشن (Coarse)</td><td>كيسنج قياسي، أنابيب سميكة الجدار</td><td>عض قوي — علامات أعمق</td></tr>
+            <tr><td>فولاذ مسنّن ناعم (Fine)</td><td>تيوبنج، كيسنج جدار رقيق، عزم متوسط</td><td>توازن بين العض والعلامات</td></tr>
+            <tr><td>براس / نحاس (Brass)</td><td>أنابيب مطليّة، Chrome، Cr13</td><td>علامات سطحية بس — الأفضل للتيوبنج المطلي</td></tr>
+            <tr><td>ألومنيوم / بلاستيك مقوّى</td><td>أنابيب خاصة وحساسة</td><td>عض أضعف — يحتاج ضبط ضغط/عزم أدق</td></tr>
+            <tr><td>ديات مقوّسة بمقاس الأنبوب</td><td>كل مقاس له ديات مطابقة</td><td>استخدام مقاس أكبر = تلامس نقطي = انبعاج</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="assets/fig8-dies.svg" alt="أنواع الديات وأثرها على سطح الأنبوب: خشن، ناعم، براس، وأملس" loading="lazy">
+        <figcaption><b>رسم 8 —</b> اختيار نوع الدية بيحدد شكل العلامة على الأنبوب: خشن، ناعم، براس، أو أملس.</figcaption>
+      </figure>
+
+      <div class="warn">
+        <b>3 قواعد للديات</b>
+        <ul style="margin:6px 0 0">
+          <li>المقاس لازم يطابق قطر الأنبوب بالظبط (OD) — مش «قريب منه».</li>
+          <li>أي سن مكسور أو مصقول = تغيير فوري، مش «هيّا ماشية».</li>
+          <li>الدية الناعمة مش عيب — هي اختيار هندسي لحماية الأنبوب.</li>
+        </ul>
+      </div>
+
+      <h3>3 فكوك ولا 4؟</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th></th><th>3 فكوك</th><th>4 فكوك</th></tr></thead>
+          <tbody>
+            <tr><td>التوزيع</td><td>120° بين كل فك</td><td>90° — تلامس أكثر توزّعًا</td></tr>
+            <tr><td>الأفضل لـ</td><td>معظم التيوبنج والكيسنج المتوسط</td><td>أقطار كبيرة وجدران رقيقة (تقليل الانبعاج)</td></tr>
+            <tr><td>العيب</td><td>ضغط تلامس أعلى</td><td>أثقل، صيانة أكثر، فك/تركيب أبطأ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ok">
+        <b>خلاصة الوحدة في سطرين</b>
+        العض نتيجة <b>هندسة</b> (كامة + دية بمقاس صح) مش نتيجة «ضغط زيادة».
+        وأي علامة على الأنبوب ليها سبب: دية تالفة، مقاس غلط، ضغط عض زيادة، أو عزم زيادة.
+      </div>
+
+      <div class="grid g2" style="margin-top:22px">
+        <a class="btn btn-ghost" href="index.html">→ رجوع للرئيسية</a>
+        <a class="btn btn-teal" style="justify-content:center" href="operations.html">الوحدة التالية: التشغيل والهيدروليك ←</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div style="flex:1 1 280px">
+      <b>أكاديمية البورتونج</b>
+      <p style="margin:6px 0 0">كورس عربي مكثّف عن كلابات القدرة الهيدروليكية للكيسنج والتيوبنج.</p>
+      <p style="margin:6px 0 0"><small>© <span data-year>2026</span> — محتوى تعليمي قابل للتحديث.</small></p>
+    </div>
+    <div style="flex:0 1 220px">
+      <b>روابط</b>
+      <ul>
+        <li><a href="troubleshooting.html">جدول الأعطال</a></li>
+        <li><a href="equipment.html">المعدات والمصنّعون</a></li>
+        <li><a href="quiz.html">الاختبار</a></li>
+        <li><a href="sources.html">المصادر والمراجع</a></li>
+      </ul>
+    </div>
+    <div style="flex:1 1 260px">
+      <b>تنبيه</b>
+      <p style="margin:6px 0 0"><small>الأرقام تعليمية. العزم وضبط الصمام من مصنّع الوصلة وإجراءات الشركة. الرسومات تخطيطية.</small></p>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" aria-label="أعلى الصفحة">↑</button>
+<script src="js/app.js"></script>
+</body>
+</html>
