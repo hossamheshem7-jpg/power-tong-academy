@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /* ==========================================================================
-   أكاديمية البورتونج — Power Tong Academy
+   البورتونج — Power Tong Course
    ورقة أنماط مشتركة لكل صفحات الموقع (RTL)
    ========================================================================== */
 
@@ -223,6 +223,7 @@ figure{
 figure svg{display:block; width:100%; height:auto; border-radius:8px}
 figcaption{font-size:13.5px; color:var(--muted); padding:8px 6px 4px; line-height:1.7}
 figcaption b{color:var(--teal-d)}
+img.fig-manual{max-width:560px; margin-inline:auto; display:block; border:1px solid #e2e8f0; border-radius:8px; background:#fff}
 
 /* قائمة تعريفية */
 .kv{display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; font-size:15px; margin:8px 0 0}
@@ -305,7 +306,7 @@ mark{background:#fff2c2; color:inherit; padding:0 2px; border-radius:3px}
 /* ===== الطباعة ===== */
 @page{size:A4; margin:14mm 13mm}
 @media print{
-  body{background:#fff; font-size:10.5pt; line-height:1.55}
+  body{background:#fff; font-size:10.2pt; line-height:1.5}
   .topbar,.foot,.totop,.no-print,.hero-actions,.filterbar,.skip,.btn{display:none !important}
   .hero,.phero{background:#0f3f43 !important; color:#fff !important; padding:14px 0; -webkit-print-color-adjust:exact}
   .phero h1{font-size:23pt}
@@ -314,11 +315,11 @@ mark{background:#fff2c2; color:inherit; padding:0 2px; border-radius:3px}
   h3{font-size:13.5pt; margin:14px 0 6px}
   h4{font-size:11.5pt}
   figure{margin:8px 0}
-  .card{padding:13px 15px}
+  .card{padding:12px 14px; break-inside:avoid}
   p{margin:0 0 7px}
   ul,ol{margin-bottom:7px}
   li{margin-bottom:2px}
-  .note,.warn,.danger,.ok{margin:8px 0; padding:9px 13px; font-size:9.8pt; line-height:1.55}
+  .note,.warn,.danger,.ok{margin:8px 0; padding:9px 13px; font-size:9.6pt; line-height:1.5}
   .steps{gap:0}
   .steps>li{padding:8px 50px 8px 14px; margin-bottom:6px}
   .grid{gap:10px}
@@ -335,6 +336,7 @@ mark{background:#fff2c2; color:inherit; padding:0 2px; border-radius:3px}
   .tbl tr{break-inside:avoid}
   a{color:inherit; text-decoration:none}
   .tbl-wrap{overflow:hidden; border:1px solid #bbb; box-shadow:none; max-width:100%}
+  .tbl-wrap.keep{break-inside:avoid}
   table.tbl{min-width:0; width:100% !important; table-layout:fixed; font-size:8.6pt}
   .tbl th,.tbl td{overflow-wrap:anywhere; word-break:break-word}
   .tbl thead th{white-space:normal}
